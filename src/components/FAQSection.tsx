@@ -5,6 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 
 const faqs = [
   {
@@ -42,6 +43,8 @@ const faqs = [
 ];
 
 export const FAQSection = () => {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+
   return (
     <section className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -53,9 +56,9 @@ export const FAQSection = () => {
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[150px]" />
       <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/5 rounded-full blur-[150px]" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
             <HelpCircle className="w-4 h-4 text-primary" />
             <span className="text-sm text-muted-foreground">FAQ</span>
@@ -76,7 +79,10 @@ export const FAQSection = () => {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="rounded-xl bg-background/50 border border-border/50 px-6 data-[state=open]:border-primary/30 transition-colors"
+                className={`rounded-xl bg-background/50 border border-border/50 px-6 data-[state=open]:border-primary/30 transition-all duration-500 ${
+                  isVisible ? animationVariants.visible : animationVariants.fadeUp
+                }`}
+                style={{ transitionDelay: `${(index + 1) * 75}ms` }}
               >
                 <AccordionTrigger className="text-left font-display font-semibold text-foreground hover:text-primary py-5 [&[data-state=open]>svg]:text-primary">
                   {faq.question}
@@ -90,7 +96,7 @@ export const FAQSection = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-12 text-center">
+        <div className={`mt-12 text-center transition-all duration-700 delay-500 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
           <p className="text-muted-foreground mb-4">
             Ainda tem dúvidas? Estamos aqui para ajudar!
           </p>

@@ -1,5 +1,6 @@
 import { Globe, Palette, Share2, Megaphone, ShoppingCart, Code, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 
 const services = [
   {
@@ -59,6 +60,8 @@ const services = [
 ];
 
 export const ServicesSection = () => {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+
   return (
     <section id="servicos" className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -69,9 +72,9 @@ export const ServicesSection = () => {
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[150px]" />
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[150px]" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span className="text-sm text-muted-foreground">Nossos Serviços</span>
@@ -90,8 +93,10 @@ export const ServicesSection = () => {
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="group relative rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className={`group relative rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden ${
+                isVisible ? animationVariants.visible : animationVariants.fadeUp
+              }`}
+              style={{ transitionDelay: `${(index + 1) * 100}ms` }}
             >
               {/* Top gradient bar */}
               <div className={`h-1 w-full bg-gradient-to-r ${service.gradient}`} />
@@ -141,7 +146,7 @@ export const ServicesSection = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 text-center">
+        <div className={`mt-16 text-center transition-all duration-700 delay-500 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
           <p className="text-muted-foreground mb-6">
             Não encontrou o que procura? Temos soluções personalizadas para o seu projeto.
           </p>

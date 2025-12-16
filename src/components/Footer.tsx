@@ -1,0 +1,147 @@
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+
+const socialLinks = [
+  { icon: Facebook, href: "#", label: "Facebook" },
+  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Twitter, href: "#", label: "Twitter" },
+];
+
+const quickLinks = [
+  { name: "Home", href: "#home" },
+  { name: "Serviços", href: "#servicos" },
+  { name: "Tecnologia", href: "#tecnologia" },
+  { name: "Portfólio", href: "#portfolio" },
+  { name: "Contato", href: "#contato" },
+];
+
+const services = [
+  "Web Design",
+  "Desenvolvimento Web",
+  "Branding",
+  "Redes Sociais",
+  "Marketing Digital",
+  "E-commerce",
+];
+
+export const Footer = () => {
+  return (
+    <footer id="contato" className="relative overflow-hidden">
+      {/* Main footer */}
+      <div className="bg-card border-t border-border/50">
+        <div className="container mx-auto px-6 py-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+            {/* Brand */}
+            <div className="lg:col-span-1">
+              <a href="#home" className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-display font-bold text-primary-foreground text-lg">
+                  LO
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-display font-bold text-foreground text-lg leading-tight">
+                    Luis Oliveira
+                  </span>
+                  <span className="text-xs text-primary">Design Web</span>
+                </div>
+              </a>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                Transformamos ideias em soluções digitais criativas com Web Design inovador e tecnologia de ponta.
+              </p>
+              <div className="flex items-center gap-3">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary/80 transition-all"
+                  >
+                    <social.icon className="w-5 h-5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4 className="font-display font-semibold text-foreground mb-6">Links Rápidos</h4>
+              <ul className="space-y-3">
+                {quickLinks.map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={link.href}
+                      className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                    >
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <h4 className="font-display font-semibold text-foreground mb-6">Serviços</h4>
+              <ul className="space-y-3">
+                {services.map((service) => (
+                  <li key={service}>
+                    <span className="text-muted-foreground text-sm">{service}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h4 className="font-display font-semibold text-foreground mb-6">Contato</h4>
+              <ul className="space-y-4">
+                <li>
+                  <a
+                    href="tel:+5551981772612"
+                    className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    <Phone className="w-5 h-5 text-primary" />
+                    +55 51 981772612
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:suporte@luisoliveira.com.br"
+                    className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm"
+                  >
+                    <Mail className="w-5 h-5 text-primary" />
+                    suporte@luisoliveira.com.br
+                  </a>
+                </li>
+                <li>
+                  <div className="flex items-start gap-3 text-muted-foreground text-sm">
+                    <MapPin className="w-5 h-5 text-primary mt-0.5" />
+                    <span>Litoral - RS, Brasil</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="bg-background border-t border-border/50">
+        <div className="container mx-auto px-6 py-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-muted-foreground text-sm">
+              © {new Date().getFullYear()} Luis Oliveira Design Web. Todos os direitos reservados.
+            </p>
+            <div className="flex items-center gap-6 text-sm">
+              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                Política de Privacidade
+              </a>
+              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                Termos de Uso
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

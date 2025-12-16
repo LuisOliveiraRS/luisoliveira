@@ -1,4 +1,5 @@
 import { Star, Quote } from "lucide-react";
+import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 
 const testimonials = [
   {
@@ -46,6 +47,8 @@ const testimonials = [
 ];
 
 export const TestimonialsSection = () => {
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+
   return (
     <section className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -56,9 +59,9 @@ export const TestimonialsSection = () => {
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-primary/10 rounded-full blur-[120px] -translate-y-1/2" />
       <div className="absolute top-1/2 right-0 w-80 h-80 bg-accent/10 rounded-full blur-[120px] -translate-y-1/2" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
             <Star className="w-4 h-4 text-primary fill-primary" />
             <span className="text-sm text-muted-foreground">Depoimentos</span>
@@ -77,8 +80,10 @@ export const TestimonialsSection = () => {
           {testimonials.map((testimonial, index) => (
             <div
               key={testimonial.name}
-              className="group relative p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-xl hover:shadow-primary/5"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className={`group relative p-6 rounded-2xl bg-card/80 backdrop-blur-sm border border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-xl hover:shadow-primary/5 ${
+                isVisible ? animationVariants.visible : animationVariants.scale
+              }`}
+              style={{ transitionDelay: `${(index + 1) * 100}ms` }}
             >
               {/* Quote icon */}
               <Quote className="absolute top-6 right-6 w-8 h-8 text-primary/20 group-hover:text-primary/40 transition-colors" />
@@ -112,7 +117,7 @@ export const TestimonialsSection = () => {
         </div>
 
         {/* Stats */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 p-8 rounded-2xl glass">
+        <div className={`mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 p-8 rounded-2xl glass transition-all duration-700 delay-500 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
           <div className="text-center">
             <div className="font-display font-bold text-3xl md:text-4xl text-primary">200+</div>
             <div className="text-sm text-muted-foreground mt-1">Projetos Entregues</div>

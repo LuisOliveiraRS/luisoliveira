@@ -1,29 +1,69 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Filter, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 
-const clients = [
+const projects = [
   {
     name: "N4M Serviços",
     url: "http://n4mservicos.com.br/",
     category: "Website Institucional",
+    description: "Site corporativo moderno com design responsivo e otimização SEO.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+    tags: ["Web Design", "SEO", "Responsivo"],
   },
   {
     name: "Muda de Vida",
     url: "http://mudadevida.com.br/",
     category: "Conteúdo Digital",
+    description: "Plataforma de conteúdo digital com gestão de posts e integração social.",
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop",
+    tags: ["Blog", "Conteúdo", "Redes Sociais"],
   },
   {
     name: "UST Industrial",
     url: "http://ust.ind.br/",
     category: "Website Corporativo",
+    description: "Site industrial com catálogo de produtos e sistema de orçamentos.",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop",
+    tags: ["Corporativo", "Catálogo", "B2B"],
   },
   {
     name: "Farmácia Matéria Prima",
     url: "#",
     category: "E-commerce",
+    description: "Loja virtual completa com gestão de estoque e múltiplos pagamentos.",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    tags: ["E-commerce", "Pagamentos", "Estoque"],
+  },
+  {
+    name: "Studio Wellness",
+    url: "#",
+    category: "Landing Page",
+    description: "Landing page de alta conversão para estúdio de bem-estar.",
+    image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&h=400&fit=crop",
+    tags: ["Landing Page", "Conversão", "Saúde"],
+  },
+  {
+    name: "TechStart Solutions",
+    url: "#",
+    category: "Sistema Web",
+    description: "Dashboard administrativo com relatórios em tempo real e automações.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    tags: ["Dashboard", "Sistema", "Automação"],
   },
 ];
 
+const categories = ["Todos", "Website Institucional", "E-commerce", "Landing Page", "Sistema Web", "Conteúdo Digital"];
+
 export const PortfolioSection = () => {
+  const [activeCategory, setActiveCategory] = useState("Todos");
+  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
+
+  const filteredProjects = activeCategory === "Todos" 
+    ? projects 
+    : projects.filter(p => p.category === activeCategory);
+
   return (
     <section id="portfolio" className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -31,67 +71,115 @@ export const PortfolioSection = () => {
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
       {/* Glow */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[150px]" />
+      <div className="absolute bottom-1/3 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[150px]" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="text-center mb-16">
-          <span className="text-primary font-medium text-sm uppercase tracking-wider">Portfólio</span>
+        <div className={`text-center mb-12 transition-all duration-700 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-sm text-muted-foreground">Portfólio</span>
+          </span>
           <h2 className="font-display font-bold text-3xl md:text-5xl mt-4 mb-6">
-            Clientes que{" "}
-            <span className="gradient-text">Confiam</span>
-            {" "}em Nós
+            Projetos que{" "}
+            <span className="gradient-text">Transformam</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Projetos que transformaram a presença digital de nossos clientes.
+            Conheça alguns dos projetos que desenvolvemos e como ajudamos nossos clientes a alcançar resultados extraordinários.
           </p>
         </div>
 
-        {/* Clients Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {clients.map((client, index) => (
+        {/* Filter */}
+        <div className={`flex flex-wrap items-center justify-center gap-3 mb-12 transition-all duration-700 delay-100 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
+          <Filter className="w-4 h-4 text-muted-foreground" />
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                activeCategory === category
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
+                  : "bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, index) => (
             <a
-              key={client.name}
-              href={client.url}
+              key={project.name}
+              href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative p-8 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/50 transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 flex flex-col items-center text-center"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className={`group relative rounded-2xl overflow-hidden bg-card border border-border/50 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 ${
+                isVisible ? animationVariants.visible : animationVariants.fadeUp
+              }`}
+              style={{ 
+                transitionDelay: `${(index + 2) * 100}ms`,
+              }}
             >
-              {/* Logo placeholder */}
-              <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-secondary to-muted flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <span className="font-display font-bold text-2xl text-primary">
-                  {client.name.charAt(0)}
+              {/* Image */}
+              <div className="relative h-48 overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                
+                {/* Category badge */}
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium bg-primary/90 text-primary-foreground backdrop-blur-sm">
+                  {project.category}
                 </span>
               </div>
 
-              <h3 className="font-display font-semibold text-lg mb-1">{client.name}</h3>
-              <span className="text-primary text-sm mb-4">{client.category}</span>
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="font-display font-bold text-xl mb-2 group-hover:text-primary transition-colors">
+                  {project.name}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                  {project.description}
+                </p>
 
-              <div className="flex items-center gap-2 text-muted-foreground group-hover:text-primary transition-colors">
-                <span className="text-sm">Visitar</span>
-                <ExternalLink className="w-4 h-4" />
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-1 rounded text-xs bg-secondary/50 text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Link */}
+                <div className="flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
+                  <span>Ver projeto</span>
+                  <ExternalLink className="w-4 h-4" />
+                </div>
               </div>
-
-              {/* Hover effect */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </a>
           ))}
         </div>
 
-        {/* Logos marquee */}
-        <div className="mt-20 pt-12 border-t border-border/30">
-          <p className="text-center text-muted-foreground text-sm mb-8">Marcas que já trabalharam conosco</p>
-          <div className="flex items-center justify-center gap-12 flex-wrap opacity-60">
-            {clients.map((client) => (
-              <div
-                key={client.name}
-                className="px-6 py-3 rounded-lg bg-secondary/30 text-muted-foreground font-display font-semibold hover:text-foreground hover:bg-secondary/50 transition-all"
-              >
-                {client.name}
-              </div>
-            ))}
-          </div>
+        {/* CTA */}
+        <div className={`mt-16 text-center transition-all duration-700 delay-500 ${isVisible ? animationVariants.visible : animationVariants.fadeUp}`}>
+          <p className="text-muted-foreground mb-6">
+            Quer ver seu projeto aqui? Vamos conversar sobre suas ideias!
+          </p>
+          <Button variant="hero" size="lg" asChild>
+            <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+              Iniciar meu projeto
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </a>
+          </Button>
         </div>
       </div>
     </section>

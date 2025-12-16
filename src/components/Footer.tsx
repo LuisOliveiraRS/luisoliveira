@@ -1,4 +1,5 @@
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const socialLinks = [
   { icon: Facebook, href: "#", label: "Facebook" },
@@ -8,11 +9,11 @@ const socialLinks = [
 ];
 
 const quickLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Serviços", href: "#servicos" },
-  { name: "Tecnologia", href: "#tecnologia" },
-  { name: "Portfólio", href: "#portfolio" },
-  { name: "Contato", href: "#contato" },
+  { name: "Home", href: "/#home" },
+  { name: "Serviços", href: "/#servicos" },
+  { name: "Tecnologia", href: "/#tecnologia" },
+  { name: "Portfólio", href: "/#portfolio" },
+  { name: "Playlist", href: "/playlist", isRoute: true },
 ];
 
 const services = [
@@ -33,7 +34,7 @@ export const Footer = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
             {/* Brand */}
             <div className="lg:col-span-1">
-              <a href="#home" className="flex items-center gap-3 mb-6">
+              <Link to="/" className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-display font-bold text-primary-foreground text-lg">
                   LO
                 </div>
@@ -43,7 +44,7 @@ export const Footer = () => {
                   </span>
                   <span className="text-xs text-primary">Design Web</span>
                 </div>
-              </a>
+              </Link>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 Transformamos ideias em soluções digitais criativas com Web Design inovador e tecnologia de ponta.
               </p>
@@ -67,12 +68,15 @@ export const Footer = () => {
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-muted-foreground hover:text-primary transition-colors text-sm"
-                    >
-                      {link.name}
-                    </a>
+                    {link.isRoute ? (
+                      <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                        {link.name}
+                      </Link>
+                    ) : (
+                      <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                        {link.name}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -95,19 +99,13 @@ export const Footer = () => {
               <h4 className="font-display font-semibold text-foreground mb-6">Contato</h4>
               <ul className="space-y-4">
                 <li>
-                  <a
-                    href="tel:+5551981772612"
-                    className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm"
-                  >
+                  <a href="tel:+5551981772612" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm">
                     <Phone className="w-5 h-5 text-primary" />
                     +55 51 981772612
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="mailto:suporte@luisoliveira.com.br"
-                    className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm"
-                  >
+                  <a href="mailto:suporte@luisoliveira.com.br" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm">
                     <Mail className="w-5 h-5 text-primary" />
                     suporte@luisoliveira.com.br
                   </a>
@@ -132,12 +130,12 @@ export const Footer = () => {
               © {new Date().getFullYear()} Luis Oliveira Design Web. Todos os direitos reservados.
             </p>
             <div className="flex items-center gap-6 text-sm">
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link to="/privacidade" className="text-muted-foreground hover:text-primary transition-colors">
                 Política de Privacidade
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+              </Link>
+              <Link to="/termos" className="text-muted-foreground hover:text-primary transition-colors">
                 Termos de Uso
-              </a>
+              </Link>
             </div>
           </div>
         </div>

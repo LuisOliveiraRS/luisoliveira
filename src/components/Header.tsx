@@ -1,18 +1,21 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { Menu, X, Phone, Mail, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Serviços", href: "#servicos" },
-  { name: "Tecnologia", href: "#tecnologia" },
-  { name: "Portfólio", href: "#portfolio" },
-  { name: "Contato", href: "#contato" },
+  { name: "Home", href: "/#home" },
+  { name: "Serviços", href: "/#servicos" },
+  { name: "Tecnologia", href: "/#tecnologia" },
+  { name: "Portfólio", href: "/#portfolio" },
+  { name: "Contato", href: "/#contato" },
 ];
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +24,13 @@ export const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleNavClick = (href: string) => {
+    setIsMobileMenuOpen(false);
+    if (location.pathname !== "/" && href.startsWith("/#")) {
+      window.location.href = href;
+    }
+  };
 
   return (
     <>
@@ -52,7 +62,7 @@ export const Header = () => {
         <div className="container mx-auto px-6 py-4">
           <nav className="flex items-center justify-between">
             {/* Logo */}
-            <a href="#home" className="flex items-center gap-3 group">
+            <Link to="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-display font-bold text-primary-foreground text-lg">
                 LO
               </div>
@@ -62,7 +72,7 @@ export const Header = () => {
                 </span>
                 <span className="text-xs text-primary">Design Web</span>
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-8">
@@ -70,16 +80,26 @@ export const Header = () => {
                 <a
                   key={link.name}
                   href={link.href}
+                  onClick={() => handleNavClick(link.href)}
                   className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
                 >
                   {link.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
                 </a>
               ))}
+              <Link
+                to="/playlist"
+                className="text-muted-foreground hover:text-primary transition-colors font-medium relative group flex items-center gap-1"
+              >
+                <Music className="w-4 h-4" />
+                Playlist
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+              </Link>
             </div>
 
-            {/* CTA Button */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* CTA Button & Theme Toggle */}
+            <div className="hidden lg:flex items-center gap-3">
+              <ThemeToggle />
               <Button variant="glow" size="lg" asChild>
                 <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
                   Fale Conosco
@@ -88,12 +108,15 @@ export const Header = () => {
             </div>
 
             {/* Mobile Menu Button */}
-            <button
-              className="lg:hidden text-foreground p-2"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            <div className="lg:hidden flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                className="text-foreground p-2"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </nav>
         </div>
 
@@ -106,11 +129,19 @@ export const Header = () => {
                   key={link.name}
                   href={link.href}
                   className="text-foreground hover:text-primary transition-colors font-medium py-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => handleNavClick(link.href)}
                 >
                   {link.name}
                 </a>
               ))}
+              <Link
+                to="/playlist"
+                className="text-foreground hover:text-primary transition-colors font-medium py-2 flex items-center gap-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Music className="w-4 h-4" />
+                Playlist
+              </Link>
               <Button variant="glow" size="lg" className="mt-4" asChild>
                 <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
                   Fale Conosco

@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
   { name: "Home", href: "/#home" },
+  { name: "Sobre", href: "/sobre", isRoute: true },
   { name: "Serviços", href: "/#servicos" },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
@@ -77,15 +78,26 @@ export const Header = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
-                >
-                  {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-                </a>
+                link.isRoute ? (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
+                  >
+                    {link.name}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
+                  >
+                    {link.name}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                  </a>
+                )
               ))}
               <Link
                 to="/playlist"
@@ -125,14 +137,25 @@ export const Header = () => {
           <div className="lg:hidden bg-card/95 backdrop-blur-xl border-t border-border">
             <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-foreground hover:text-primary transition-colors font-medium py-2"
-                  onClick={() => handleNavClick(link.href)}
-                >
-                  {link.name}
-                </a>
+                link.isRoute ? (
+                  <Link
+                    key={link.name}
+                    to={link.href}
+                    className="text-foreground hover:text-primary transition-colors font-medium py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    className="text-foreground hover:text-primary transition-colors font-medium py-2"
+                    onClick={() => handleNavClick(link.href)}
+                  >
+                    {link.name}
+                  </a>
+                )
               ))}
               <Link
                 to="/playlist"

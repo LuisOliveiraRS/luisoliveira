@@ -1,7 +1,8 @@
-import { ExternalLink, Filter, ArrowRight } from "lucide-react";
+import { ExternalLink, Filter, ArrowRight, ZoomIn, Images } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
+import { Lightbox } from "@/components/Lightbox";
 
 const projects = [
   {
@@ -9,7 +10,11 @@ const projects = [
     url: "http://n4mservicos.com.br/",
     category: "Website Institucional",
     description: "Site corporativo moderno com design responsivo e otimização SEO.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&h=600&fit=crop",
+    ],
     tags: ["Web Design", "SEO", "Responsivo"],
   },
   {
@@ -17,7 +22,11 @@ const projects = [
     url: "http://mudadevida.com.br/",
     category: "Conteúdo Digital",
     description: "Plataforma de conteúdo digital com gestão de posts e integração social.",
-    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&h=600&fit=crop",
+    ],
     tags: ["Blog", "Conteúdo", "Redes Sociais"],
   },
   {
@@ -25,7 +34,11 @@ const projects = [
     url: "http://ust.ind.br/",
     category: "Website Corporativo",
     description: "Site industrial com catálogo de produtos e sistema de orçamentos.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=600&fit=crop",
+    ],
     tags: ["Corporativo", "Catálogo", "B2B"],
   },
   {
@@ -33,7 +46,11 @@ const projects = [
     url: "#",
     category: "E-commerce",
     description: "Loja virtual completa com gestão de estoque e múltiplos pagamentos.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&h=600&fit=crop",
+    ],
     tags: ["E-commerce", "Pagamentos", "Estoque"],
   },
   {
@@ -41,7 +58,11 @@ const projects = [
     url: "#",
     category: "Landing Page",
     description: "Landing page de alta conversão para estúdio de bem-estar.",
-    image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop",
+    ],
     tags: ["Landing Page", "Conversão", "Saúde"],
   },
   {
@@ -49,20 +70,54 @@ const projects = [
     url: "#",
     category: "Sistema Web",
     description: "Dashboard administrativo com relatórios em tempo real e automações.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
+    ],
     tags: ["Dashboard", "Sistema", "Automação"],
   },
 ];
 
-const categories = ["Todos", "Website Institucional", "E-commerce", "Landing Page", "Sistema Web", "Conteúdo Digital"];
+const categories = ["Todos", "Website Institucional", "E-commerce", "Landing Page", "Sistema Web", "Conteúdo Digital", "Website Corporativo"];
 
 export const PortfolioSection = () => {
   const [activeCategory, setActiveCategory] = useState("Todos");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentProject, setCurrentProject] = useState<typeof projects[0] | null>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   const filteredProjects = activeCategory === "Todos" 
     ? projects 
     : projects.filter(p => p.category === activeCategory);
+
+  const openLightbox = (project: typeof projects[0], imageIndex: number = 0) => {
+    setCurrentProject(project);
+    setCurrentImageIndex(imageIndex);
+    setLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+    setCurrentProject(null);
+  };
+
+  const nextImage = () => {
+    if (currentProject) {
+      setCurrentImageIndex((prev) => 
+        prev === currentProject.images.length - 1 ? 0 : prev + 1
+      );
+    }
+  };
+
+  const prevImage = () => {
+    if (currentProject) {
+      setCurrentImageIndex((prev) => 
+        prev === 0 ? currentProject.images.length - 1 : prev - 1
+      );
+    }
+  };
 
   return (
     <section id="portfolio" className="py-24 relative overflow-hidden">
@@ -111,11 +166,8 @@ export const PortfolioSection = () => {
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, index) => (
-            <a
+            <div
               key={project.name}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className={`group relative rounded-2xl overflow-hidden bg-card border border-border/50 hover:border-primary/50 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 ${
                 isVisible ? animationVariants.visible : animationVariants.fadeUp
               }`}
@@ -123,10 +175,10 @@ export const PortfolioSection = () => {
                 transitionDelay: `${(index + 2) * 100}ms`,
               }}
             >
-              {/* Image */}
+              {/* Image with gallery indicator */}
               <div className="relative h-48 overflow-hidden">
                 <img
-                  src={project.image}
+                  src={project.images[0]}
                   alt={project.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -136,10 +188,46 @@ export const PortfolioSection = () => {
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-medium bg-primary/90 text-primary-foreground backdrop-blur-sm">
                   {project.category}
                 </span>
+
+                {/* Gallery indicator */}
+                <div className="absolute top-4 right-4 flex items-center gap-1 px-2 py-1 rounded-full bg-background/80 backdrop-blur-sm text-xs">
+                  <Images className="w-3 h-3" />
+                  <span>{project.images.length}</span>
+                </div>
+
+                {/* Lightbox trigger overlay */}
+                <button
+                  onClick={() => openLightbox(project)}
+                  className="absolute inset-0 flex items-center justify-center bg-primary/0 group-hover:bg-primary/20 transition-all duration-300"
+                >
+                  <span className="flex items-center gap-2 px-4 py-2 rounded-full bg-background/90 backdrop-blur-sm opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                    <ZoomIn className="w-4 h-4" />
+                    <span className="text-sm font-medium">Ver galeria</span>
+                  </span>
+                </button>
+              </div>
+
+              {/* Thumbnail preview */}
+              <div className="flex gap-1 px-4 -mt-6 relative z-10">
+                {project.images.slice(0, 3).map((img, imgIdx) => (
+                  <button
+                    key={imgIdx}
+                    onClick={() => openLightbox(project, imgIdx)}
+                    className={`w-12 h-12 rounded-lg overflow-hidden border-2 border-card transition-transform hover:scale-105 ${
+                      imgIdx === 0 ? "ring-2 ring-primary" : ""
+                    }`}
+                  >
+                    <img
+                      src={img}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
               </div>
 
               {/* Content */}
-              <div className="p-6">
+              <div className="p-6 pt-4">
                 <h3 className="font-display font-bold text-xl mb-2 group-hover:text-primary transition-colors">
                   {project.name}
                 </h3>
@@ -160,12 +248,17 @@ export const PortfolioSection = () => {
                 </div>
 
                 {/* Link */}
-                <div className="flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-primary font-medium text-sm hover:gap-3 transition-all"
+                >
                   <span>Ver projeto</span>
                   <ExternalLink className="w-4 h-4" />
-                </div>
+                </a>
               </div>
-            </a>
+            </div>
           ))}
         </div>
 
@@ -182,6 +275,19 @@ export const PortfolioSection = () => {
           </Button>
         </div>
       </div>
+
+      {/* Lightbox */}
+      {currentProject && (
+        <Lightbox
+          images={currentProject.images}
+          currentIndex={currentImageIndex}
+          isOpen={lightboxOpen}
+          onClose={closeLightbox}
+          onNext={nextImage}
+          onPrev={prevImage}
+          title={currentProject.name}
+        />
+      )}
     </section>
   );
 };

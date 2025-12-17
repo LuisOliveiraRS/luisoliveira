@@ -10,6 +10,7 @@ const socialLinks = [
 
 const quickLinks = [
   { name: "Home", href: "/#home" },
+  { name: "Sobre Nós", href: "/sobre", isRoute: true },
   { name: "Serviços", href: "/#servicos" },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },

@@ -1,10 +1,12 @@
 import { Calendar, Clock, ArrowRight, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
+import { Link } from "react-router-dom";
 
 const articles = [
   {
     id: 1,
+    slug: "como-a-inteligencia-artificial-esta-transformando-o-web-design-em-2024",
     title: "Como a Inteligência Artificial está Transformando o Web Design em 2024",
     excerpt: "Descubra como ferramentas de IA estão revolucionando a criação de interfaces e experiências digitais únicas.",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
@@ -15,6 +17,7 @@ const articles = [
   },
   {
     id: 2,
+    slug: "10-tendencias-de-ux-ui-que-dominarao-2025",
     title: "10 Tendências de UX/UI que Dominarão 2025",
     excerpt: "As principais tendências de design que você precisa conhecer para criar experiências memoráveis.",
     image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop",
@@ -25,6 +28,7 @@ const articles = [
   },
   {
     id: 3,
+    slug: "otimizacao-de-performance-o-segredo-dos-sites-que-convertem",
     title: "Otimização de Performance: O Segredo dos Sites que Convertem",
     excerpt: "Aprenda técnicas avançadas para criar sites ultrarrápidos que melhoram conversão e SEO.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
@@ -35,6 +39,7 @@ const articles = [
   },
   {
     id: 4,
+    slug: "chatgpt-para-desenvolvedores-guia-pratico-de-produtividade",
     title: "ChatGPT para Desenvolvedores: Guia Prático de Produtividade",
     excerpt: "Como usar o ChatGPT para acelerar seu fluxo de trabalho e escrever código mais eficiente.",
     image: "https://images.unsplash.com/photo-1684163762230-5fa8a1d6e6e5?w=600&h=400&fit=crop",
@@ -45,6 +50,7 @@ const articles = [
   },
   {
     id: 5,
+    slug: "design-system-por-que-sua-empresa-precisa-de-um",
     title: "Design System: Por que sua Empresa Precisa de Um",
     excerpt: "Entenda como um design system pode acelerar o desenvolvimento e garantir consistência visual.",
     image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
@@ -55,6 +61,7 @@ const articles = [
   },
   {
     id: 6,
+    slug: "edge-computing-e-o-futuro-das-aplicacoes-web",
     title: "Edge Computing e o Futuro das Aplicações Web",
     excerpt: "Como a computação de borda está mudando a forma como construímos aplicações modernas.",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
@@ -151,9 +158,11 @@ export const BlogSection = () => {
                   </span>
                 </div>
 
-                <h3 className="font-display font-bold text-lg mb-3 line-clamp-2 group-hover:text-primary transition-colors">
-                  {article.title}
-                </h3>
+                <Link to={`/blog/${article.slug}`}>
+                  <h3 className="font-display font-bold text-lg mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+                    {article.title}
+                  </h3>
+                </Link>
 
                 <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                   {article.excerpt}
@@ -168,10 +177,13 @@ export const BlogSection = () => {
                     <span className="text-sm text-muted-foreground">{article.author}</span>
                   </div>
 
-                  <button className="flex items-center gap-1 text-primary text-sm font-medium group-hover:gap-2 transition-all">
+                  <Link 
+                    to={`/blog/${article.slug}`}
+                    className="flex items-center gap-1 text-primary text-sm font-medium group-hover:gap-2 transition-all"
+                  >
                     Ler mais
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </article>

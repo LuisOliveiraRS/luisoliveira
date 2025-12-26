@@ -11,141 +11,6 @@ import { ArrowLeft, Calendar, User, Clock, Share2, Facebook, Twitter, Linkedin }
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
-// Dados estáticos para demonstração enquanto não há posts no banco
-const staticPosts = [
-  {
-    id: '1',
-    slug: 'tendencias-ia-2024',
-    title: 'Tendências de IA para 2024',
-    excerpt: 'Descubra as principais tendências de Inteligência Artificial que vão revolucionar o mercado nos próximos anos.',
-    content: `
-# Tendências de IA para 2024
-
-A Inteligência Artificial está transformando rapidamente o mundo dos negócios e a tecnologia. Neste artigo, exploramos as principais tendências que moldarão o cenário da IA em 2024.
-
-## 1. IA Generativa Avançada
-
-A IA generativa, como o ChatGPT e o DALL-E, continuará evoluindo com modelos mais sofisticados e capazes de criar conteúdo ainda mais realista e útil.
-
-### Aplicações práticas:
-- Criação de conteúdo automatizada
-- Design assistido por IA
-- Geração de código
-- Assistentes virtuais mais inteligentes
-
-## 2. Automação Empresarial
-
-Empresas estão adotando IA para automatizar processos complexos, desde atendimento ao cliente até análise de dados financeiros.
-
-## 3. IA Ética e Responsável
-
-Com o crescimento da IA, também cresce a preocupação com seu uso ético. Regulamentações e frameworks de governança serão essenciais.
-
-## 4. Edge AI
-
-O processamento de IA diretamente em dispositivos (edge computing) permitirá aplicações mais rápidas e privadas.
-
-## Conclusão
-
-2024 será um ano decisivo para a IA, com avanços significativos que impactarão todos os setores da economia.
-    `,
-    category: 'Inteligência Artificial',
-    image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=60',
-    author_name: 'Luis Oliveira',
-    created_at: '2024-01-15T10:00:00Z',
-    published: true,
-  },
-  {
-    id: '2',
-    slug: 'design-sistemas-modernos',
-    title: 'Design Systems: O Futuro do Design',
-    excerpt: 'Como design systems estão revolucionando a forma como criamos interfaces digitais consistentes e escaláveis.',
-    content: `
-# Design Systems: O Futuro do Design
-
-Design Systems são coleções de componentes reutilizáveis, guias e padrões que permitem criar interfaces digitais consistentes e escaláveis.
-
-## Por que Design Systems são importantes?
-
-### Consistência
-Mantém a experiência do usuário uniforme em todos os produtos e plataformas.
-
-### Eficiência
-Acelera o desenvolvimento ao reutilizar componentes prontos.
-
-### Escalabilidade
-Facilita o crescimento do produto mantendo a qualidade.
-
-## Elementos de um Design System
-
-1. **Tokens de Design**: cores, tipografia, espaçamentos
-2. **Componentes**: botões, inputs, cards, modais
-3. **Padrões**: layouts, navegação, formulários
-4. **Documentação**: guias de uso e boas práticas
-
-## Ferramentas populares
-
-- Figma
-- Storybook
-- Tailwind CSS
-- Radix UI
-
-## Conclusão
-
-Investir em um Design System é investir na qualidade e escalabilidade do seu produto.
-    `,
-    category: 'Design',
-    image_url: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&auto=format&fit=crop&q=60',
-    author_name: 'Luis Oliveira',
-    created_at: '2024-01-10T10:00:00Z',
-    published: true,
-  },
-  {
-    id: '3',
-    slug: 'react-19-novidades',
-    title: 'React 19: Novidades e Melhorias',
-    excerpt: 'Conheça as principais novidades do React 19 e como elas vão impactar o desenvolvimento de aplicações.',
-    content: `
-# React 19: Novidades e Melhorias
-
-O React 19 traz diversas melhorias de performance e novas APIs que facilitam o desenvolvimento de aplicações modernas.
-
-## Principais Novidades
-
-### 1. Actions
-
-Uma nova forma de lidar com mutações de dados e estados de formulário.
-
-### 2. Server Components
-
-Melhorias significativas nos React Server Components para renderização no servidor.
-
-### 3. Asset Loading
-
-Nova API para carregamento de recursos como imagens e scripts.
-
-### 4. Document Metadata
-
-Suporte nativo para gerenciar tags de metadata no head do documento.
-
-## Melhorias de Performance
-
-- Renderização mais rápida
-- Menor tamanho do bundle
-- Melhor hidratação
-
-## Conclusão
-
-React 19 representa uma evolução significativa do framework, tornando-o ainda mais poderoso e eficiente.
-    `,
-    category: 'Desenvolvimento',
-    image_url: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&auto=format&fit=crop&q=60',
-    author_name: 'Luis Oliveira',
-    created_at: '2024-01-05T10:00:00Z',
-    published: true,
-  },
-];
-
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
 
@@ -160,13 +25,6 @@ const BlogPost = () => {
         .maybeSingle();
       
       if (error) throw error;
-      
-      // Se não encontrar no banco, busca nos dados estáticos
-      if (!data) {
-        const staticPost = staticPosts.find(p => p.slug === slug);
-        return staticPost || null;
-      }
-      
       return data;
     },
   });
@@ -185,13 +43,7 @@ const BlogPost = () => {
         .limit(3);
       
       if (error) throw error;
-      
-      // Se não encontrar no banco, busca nos dados estáticos
-      if (!data || data.length === 0) {
-        return staticPosts.filter(p => p.category === post.category && p.slug !== slug).slice(0, 3);
-      }
-      
-      return data;
+      return data || [];
     },
     enabled: !!post,
   });

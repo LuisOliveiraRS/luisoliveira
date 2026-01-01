@@ -88,6 +88,7 @@ export type Database = {
           album: string | null
           apple_music_url: string | null
           artist: string
+          audio_url: string | null
           cover_url: string | null
           created_at: string
           duration: string | null
@@ -101,6 +102,7 @@ export type Database = {
           album?: string | null
           apple_music_url?: string | null
           artist: string
+          audio_url?: string | null
           cover_url?: string | null
           created_at?: string
           duration?: string | null
@@ -114,6 +116,7 @@ export type Database = {
           album?: string | null
           apple_music_url?: string | null
           artist?: string
+          audio_url?: string | null
           cover_url?: string | null
           created_at?: string
           duration?: string | null

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, Mail, Music } from "lucide-react";
+import { Menu, X, Phone, Mail, Music, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, useLocation } from "react-router-dom";
@@ -86,8 +86,9 @@ export const Header = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
+                    className="text-muted-foreground hover:text-primary transition-colors font-medium relative group flex items-center gap-1"
                   >
+                    <Store className="w-4 h-4" />
                     {link.name}
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
                   </a>
@@ -156,9 +157,10 @@ export const Header = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-foreground hover:text-primary transition-colors font-medium py-2"
+                    className="text-foreground hover:text-primary transition-colors font-medium py-2 flex items-center gap-2"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
+                    <Store className="w-4 h-4" />
                     {link.name}
                   </a>
                 ) : link.isRoute ? (

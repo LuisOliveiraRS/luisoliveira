@@ -14,6 +14,7 @@ const quickLinks = [
   { name: "Serviços", href: "/#servicos" },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
+  { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
   { name: "Playlist", href: "/playlist", isRoute: true },
 ];
 
@@ -69,7 +70,16 @@ export const Footer = () => {
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
                   <li key={link.name}>
-                    {link.isRoute ? (
+                    {link.isExternal ? (
+                      <a 
+                        href={link.href} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                      >
+                        {link.name}
+                      </a>
+                    ) : link.isRoute ? (
                       <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors text-sm">
                         {link.name}
                       </Link>

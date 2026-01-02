@@ -7,7 +7,7 @@ import { Link, useLocation } from "react-router-dom";
 const navLinks = [
   { name: "Home", href: "/#home" },
   { name: "Sobre", href: "/sobre", isRoute: true },
-  { name: "Serviços", href: "/#servicos" },
+  { name: "Serviços", href: "/servicos", isRoute: true },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
   { name: "Blog", href: "/#blog" },

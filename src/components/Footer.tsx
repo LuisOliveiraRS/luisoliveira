@@ -11,7 +11,7 @@ const socialLinks = [
 const quickLinks = [
   { name: "Home", href: "/#home" },
   { name: "Sobre Nós", href: "/sobre", isRoute: true },
-  { name: "Serviços", href: "/#servicos" },
+  { name: "Serviços", href: "/servicos", isRoute: true },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
   { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },

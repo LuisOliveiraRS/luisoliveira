@@ -14,6 +14,7 @@ import AboutUs from "./pages/AboutUs";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import BlogPost from "./pages/BlogPost";
+import Services from "./pages/Services";
 import { WhatsAppButton } from "./components/WhatsAppButton";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/sobre" element={<AboutUs />} />
+              <Route path="/servicos" element={<Services />} />
               <Route path="/privacidade" element={<PrivacyPolicy />} />
               <Route path="/termos" element={<TermsOfUse />} />
               <Route path="/playlist" element={<Playlist />} />

@@ -11,6 +11,7 @@ const navLinks = [
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
   { name: "Blog", href: "/#blog" },
+  { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
   { name: "Contato", href: "/#contato" },
 ];
 
@@ -79,7 +80,18 @@ export const Header = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
-                link.isRoute ? (
+                link.isExternal ? (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors font-medium relative group"
+                  >
+                    {link.name}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                  </a>
+                ) : link.isRoute ? (
                   <Link
                     key={link.name}
                     to={link.href}
@@ -138,7 +150,18 @@ export const Header = () => {
           <div className="lg:hidden bg-card/95 backdrop-blur-xl border-t border-border">
             <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
-                link.isRoute ? (
+                link.isExternal ? (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground hover:text-primary transition-colors font-medium py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </a>
+                ) : link.isRoute ? (
                   <Link
                     key={link.name}
                     to={link.href}

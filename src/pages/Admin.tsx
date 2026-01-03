@@ -381,8 +381,17 @@ const Admin = () => {
   }
 
   if (!user) {
-    navigate('/auth');
-    return null;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto mb-4" />
+          <p className="text-muted-foreground mb-4">Verificando autenticação...</p>
+          <Button onClick={() => navigate('/auth')} variant="outline">
+            Ir para Login
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   if (!isAdmin) {

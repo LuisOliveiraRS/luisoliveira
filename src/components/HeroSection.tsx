@@ -4,7 +4,7 @@ import { ParticleBackground } from "@/components/ParticleBackground";
 import { useTypingAnimation } from "@/hooks/useTypingAnimation";
 import { useCounterAnimation } from "@/hooks/useCounterAnimation";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-services-bg.jpg";
 
 const typingTexts = ["Soluções Digitais", "Experiências Únicas", "Resultados Reais", "Inovação com IA"];
 
@@ -25,7 +25,7 @@ export const HeroSection = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroBg})` }}
       >
-        <div className="absolute inset-0 bg-background/70" />
+        <div className="absolute inset-0 bg-background/60" />
       </div>
 
       {/* Particle Background */}

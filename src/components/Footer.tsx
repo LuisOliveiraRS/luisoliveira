@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, Store, Bitcoin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const socialLinks = [
@@ -14,7 +14,8 @@ const quickLinks = [
   { name: "Serviços", href: "/servicos", isRoute: true },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
-  { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
+  { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true, icon: Store },
+  { name: "CryptoHub", href: "https://crypto-atlas-lab.lovable.app/", isExternal: true, isHighlighted: true, icon: Bitcoin },
   { name: "Playlist", href: "/playlist", isRoute: true },
 ];
 
@@ -75,8 +76,13 @@ export const Footer = () => {
                         href={link.href} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                        className={`transition-colors text-sm flex items-center gap-1.5 ${
+                          link.isHighlighted 
+                            ? "text-amber-400 hover:text-amber-300 font-medium" 
+                            : "text-muted-foreground hover:text-primary"
+                        }`}
                       >
+                        {link.icon && <link.icon className="w-3.5 h-3.5" />}
                         {link.name}
                       </a>
                     ) : link.isRoute ? (

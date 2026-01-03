@@ -32,7 +32,7 @@ const Auth = () => {
 
   useEffect(() => {
     if (user && !authLoading) {
-      navigate('/');
+      navigate('/admin');
     }
   }, [user, authLoading, navigate]);
 
@@ -57,7 +57,7 @@ const Auth = () => {
       }
     } else {
       toast.success('Login realizado com sucesso!');
-      navigate('/');
+      navigate('/admin');
     }
   };
 
@@ -82,7 +82,7 @@ const Auth = () => {
       }
     } else {
       toast.success('Conta criada com sucesso!');
-      navigate('/');
+      navigate('/admin');
     }
   };
 

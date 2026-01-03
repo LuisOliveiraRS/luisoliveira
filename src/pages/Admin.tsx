@@ -17,7 +17,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
 import { 
   Plus, Pencil, Trash2, FileText, Briefcase, Music, 
-  MessageSquare, Loader2, Home, LogOut, Play
+  MessageSquare, Loader2, Home, LogOut, Play, Eye, Edit3
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -25,6 +25,7 @@ import AdminHeader from '@/components/admin/AdminHeader';
 import StatsCard from '@/components/admin/StatsCard';
 import FileUpload from '@/components/admin/FileUpload';
 import { useFileUpload } from '@/hooks/useFileUpload';
+import BlogPreview from '@/components/admin/BlogPreview';
 
 // Types
 interface BlogPost {
@@ -87,6 +88,7 @@ const Admin = () => {
   const [editingBlog, setEditingBlog] = useState<BlogPost | null>(null);
   const [editingProject, setEditingProject] = useState<PortfolioProject | null>(null);
   const [editingSong, setEditingSong] = useState<PlaylistSong | null>(null);
+  const [blogPreviewMode, setBlogPreviewMode] = useState(false);
 
   // Form states
   const [blogForm, setBlogForm] = useState({
@@ -258,6 +260,7 @@ const Admin = () => {
   const resetBlogForm = () => {
     setBlogForm({ title: '', slug: '', excerpt: '', content: '', category: '', image_url: '', published: false });
     setEditingBlog(null);
+    setBlogPreviewMode(false);
   };
 
   const resetProjectForm = () => {
@@ -500,82 +503,142 @@ const Admin = () => {
                       Novo Post
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[90vh] bg-card/95 backdrop-blur-xl border-border/50">
+                  <DialogContent className="max-w-4xl max-h-[90vh] bg-card/95 backdrop-blur-xl border-border/50">
                     <DialogHeader>
                       <DialogTitle>{editingBlog ? 'Editar Post' : 'Novo Post'}</DialogTitle>
-                      <DialogDescription>Preencha os dados do artigo</DialogDescription>
+                      <DialogDescription>
+                        {blogPreviewMode ? 'Visualização do artigo' : 'Preencha os dados do artigo'}
+                      </DialogDescription>
                     </DialogHeader>
-                    <ScrollArea className="max-h-[70vh] pr-4">
-                      <form onSubmit={handleBlogSubmit} className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
+                    
+                    {/* Toggle between Edit and Preview */}
+                    <div className="flex gap-2 border-b border-border/50 pb-4">
+                      <Button
+                        type="button"
+                        variant={!blogPreviewMode ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setBlogPreviewMode(false)}
+                        className="gap-2"
+                      >
+                        <Edit3 className="h-4 w-4" />
+                        Editar
+                      </Button>
+                      <Button
+                        type="button"
+                        variant={blogPreviewMode ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setBlogPreviewMode(true)}
+                        className="gap-2"
+                      >
+                        <Eye className="h-4 w-4" />
+                        Pré-visualizar
+                      </Button>
+                    </div>
+                    
+                    <ScrollArea className="max-h-[60vh] pr-4">
+                      {blogPreviewMode ? (
+                        <BlogPreview
+                          title={blogForm.title}
+                          excerpt={blogForm.excerpt}
+                          content={blogForm.content}
+                          category={blogForm.category}
+                          image_url={blogForm.image_url}
+                        />
+                      ) : (
+                        <form onSubmit={handleBlogSubmit} className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label>Título</Label>
+                              <Input 
+                                value={blogForm.title} 
+                                onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })} 
+                                className="bg-background/50"
+                                required 
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label>Slug (URL)</Label>
+                              <Input 
+                                value={blogForm.slug} 
+                                onChange={(e) => setBlogForm({ ...blogForm, slug: e.target.value })} 
+                                className="bg-background/50"
+                                required 
+                              />
+                            </div>
+                          </div>
                           <div className="space-y-2">
-                            <Label>Título</Label>
+                            <Label>Categoria</Label>
                             <Input 
-                              value={blogForm.title} 
-                              onChange={(e) => setBlogForm({ ...blogForm, title: e.target.value })} 
+                              value={blogForm.category} 
+                              onChange={(e) => setBlogForm({ ...blogForm, category: e.target.value })} 
                               className="bg-background/50"
                               required 
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label>Slug (URL)</Label>
-                            <Input 
-                              value={blogForm.slug} 
-                              onChange={(e) => setBlogForm({ ...blogForm, slug: e.target.value })} 
+                            <Label>Resumo</Label>
+                            <Textarea 
+                              value={blogForm.excerpt} 
+                              onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })} 
                               className="bg-background/50"
                               required 
                             />
                           </div>
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Categoria</Label>
-                          <Input 
-                            value={blogForm.category} 
-                            onChange={(e) => setBlogForm({ ...blogForm, category: e.target.value })} 
-                            className="bg-background/50"
-                            required 
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Resumo</Label>
-                          <Textarea 
-                            value={blogForm.excerpt} 
-                            onChange={(e) => setBlogForm({ ...blogForm, excerpt: e.target.value })} 
-                            className="bg-background/50"
-                            required 
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Conteúdo (Markdown)</Label>
-                          <Textarea 
-                            value={blogForm.content} 
-                            onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })} 
-                            className="bg-background/50 min-h-[200px]"
-                            rows={10} 
-                            required 
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>URL da Imagem</Label>
-                          <Input 
-                            value={blogForm.image_url} 
-                            onChange={(e) => setBlogForm({ ...blogForm, image_url: e.target.value })} 
-                            className="bg-background/50"
-                          />
-                        </div>
-                        <div className="flex items-center gap-3 py-2">
-                          <Switch 
-                            checked={blogForm.published} 
-                            onCheckedChange={(checked) => setBlogForm({ ...blogForm, published: checked })} 
-                          />
-                          <Label>Publicado</Label>
-                        </div>
-                        <Button type="submit" className="w-full" disabled={blogMutation.isPending}>
+                          <div className="space-y-2">
+                            <Label>Conteúdo (Markdown)</Label>
+                            <Textarea 
+                              value={blogForm.content} 
+                              onChange={(e) => setBlogForm({ ...blogForm, content: e.target.value })} 
+                              className="bg-background/50 min-h-[200px]"
+                              rows={10} 
+                              required 
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label>URL da Imagem</Label>
+                            <Input 
+                              value={blogForm.image_url} 
+                              onChange={(e) => setBlogForm({ ...blogForm, image_url: e.target.value })} 
+                              className="bg-background/50"
+                            />
+                          </div>
+                          <div className="flex items-center gap-3 py-2">
+                            <Switch 
+                              checked={blogForm.published} 
+                              onCheckedChange={(checked) => setBlogForm({ ...blogForm, published: checked })} 
+                            />
+                            <Label>Publicado</Label>
+                          </div>
+                          <Button type="submit" className="w-full" disabled={blogMutation.isPending}>
+                            {blogMutation.isPending && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                            {editingBlog ? 'Atualizar' : 'Criar'} Post
+                          </Button>
+                        </form>
+                      )}
+                    </ScrollArea>
+                    
+                    {/* Footer with save button when in preview mode */}
+                    {blogPreviewMode && (
+                      <div className="flex gap-3 pt-4 border-t border-border/50">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => setBlogPreviewMode(false)}
+                          className="flex-1"
+                        >
+                          <Edit3 className="h-4 w-4 mr-2" />
+                          Voltar à Edição
+                        </Button>
+                        <Button 
+                          onClick={handleBlogSubmit as any}
+                          disabled={blogMutation.isPending || !blogForm.title || !blogForm.slug || !blogForm.content}
+                          className="flex-1"
+                        >
                           {blogMutation.isPending && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
                           {editingBlog ? 'Atualizar' : 'Criar'} Post
                         </Button>
-                      </form>
-                    </ScrollArea>
+                      </div>
+                    )}
                   </DialogContent>
                 </Dialog>
               </CardHeader>
@@ -615,10 +678,22 @@ const Admin = () => {
                             </TableCell>
                             <TableCell className="text-right">
                               <div className="flex justify-end gap-1">
-                                <Button variant="ghost" size="icon" onClick={() => handleEditBlog(blog)} className="h-8 w-8">
+                                <Button 
+                                  variant="ghost" 
+                                  size="icon" 
+                                  onClick={() => {
+                                    handleEditBlog(blog);
+                                    setBlogPreviewMode(true);
+                                  }} 
+                                  className="h-8 w-8"
+                                  title="Pré-visualizar"
+                                >
+                                  <Eye className="h-4 w-4" />
+                                </Button>
+                                <Button variant="ghost" size="icon" onClick={() => handleEditBlog(blog)} className="h-8 w-8" title="Editar">
                                   <Pencil className="h-4 w-4" />
                                 </Button>
-                                <Button variant="ghost" size="icon" onClick={() => deleteBlogMutation.mutate(blog.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                                <Button variant="ghost" size="icon" onClick={() => deleteBlogMutation.mutate(blog.id)} className="h-8 w-8 text-destructive hover:text-destructive" title="Excluir">
                                   <Trash2 className="h-4 w-4" />
                                 </Button>
                               </div>

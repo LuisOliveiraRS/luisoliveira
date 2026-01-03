@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, Mail, Music, Store } from "lucide-react";
+import { Menu, X, Phone, Mail, Music, Store, Bitcoin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, useLocation } from "react-router-dom";
@@ -12,6 +12,7 @@ const navLinks = [
   { name: "Portfólio", href: "/#portfolio" },
   { name: "Blog", href: "/#blog" },
   { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
+  { name: "CryptoHub", href: "https://crypto-atlas-lab.lovable.app/", isExternal: true, isHighlighted: true },
   { name: "Contato", href: "/#contato" },
 ];
 
@@ -86,11 +87,17 @@ export const Header = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary transition-colors font-medium relative group flex items-center gap-1"
+                    className={`transition-colors font-medium relative group flex items-center gap-1 ${
+                      link.isHighlighted 
+                        ? "text-amber-400 hover:text-amber-300 font-bold" 
+                        : "text-muted-foreground hover:text-primary"
+                    }`}
                   >
-                    <Store className="w-4 h-4" />
+                    {link.isHighlighted ? <Bitcoin className="w-4 h-4" /> : <Store className="w-4 h-4" />}
                     {link.name}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+                    <span className={`absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
+                      link.isHighlighted ? "bg-amber-400" : "bg-primary"
+                    }`} />
                   </a>
                 ) : link.isRoute ? (
                   <Link
@@ -157,10 +164,14 @@ export const Header = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-foreground hover:text-primary transition-colors font-medium py-2 flex items-center gap-2"
+                    className={`transition-colors font-medium py-2 flex items-center gap-2 ${
+                      link.isHighlighted 
+                        ? "text-amber-400 hover:text-amber-300 font-bold" 
+                        : "text-foreground hover:text-primary"
+                    }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    <Store className="w-4 h-4" />
+                    {link.isHighlighted ? <Bitcoin className="w-4 h-4" /> : <Store className="w-4 h-4" />}
                     {link.name}
                   </a>
                 ) : link.isRoute ? (

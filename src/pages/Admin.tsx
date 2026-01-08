@@ -17,7 +17,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
 import { 
   Plus, Pencil, Trash2, FileText, Briefcase, Music, 
-  MessageSquare, Loader2, Home, LogOut, Play, Eye, Edit3
+  MessageSquare, Loader2, Home, LogOut, Play, Eye, Edit3, Image
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -112,6 +112,13 @@ const Admin = () => {
   const coverUpload = useFileUpload({
     bucket: 'music',
     folder: 'covers',
+    maxSizeMB: 10,
+    acceptedTypes: ['image/*'],
+  });
+
+  const blogImageUpload = useFileUpload({
+    bucket: 'blog-images',
+    folder: 'posts',
     maxSizeMB: 10,
     acceptedTypes: ['image/*'],
   });
@@ -367,6 +374,15 @@ const Admin = () => {
     return url;
   };
 
+  const handleBlogImageUpload = async (file: File) => {
+    const url = await blogImageUpload.upload(file);
+    if (url) {
+      setBlogForm(prev => ({ ...prev, image_url: url }));
+      toast.success('Imagem enviada!');
+    }
+    return url;
+  };
+
   const handleSignOut = async () => {
     await signOut();
     navigate('/');
@@ -595,11 +611,16 @@ const Admin = () => {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label>URL da Imagem</Label>
-                            <Input 
-                              value={blogForm.image_url} 
-                              onChange={(e) => setBlogForm({ ...blogForm, image_url: e.target.value })} 
-                              className="bg-background/50"
+                            <Label>Imagem de Capa</Label>
+                            <FileUpload
+                              onUpload={handleBlogImageUpload}
+                              accept="image/*"
+                              uploading={blogImageUpload.uploading}
+                              progress={blogImageUpload.progress}
+                              currentUrl={blogForm.image_url}
+                              onClear={() => setBlogForm({ ...blogForm, image_url: '' })}
+                              label="Enviar imagem de capa"
+                              icon="image"
                             />
                           </div>
                           <div className="flex items-center gap-3 py-2">

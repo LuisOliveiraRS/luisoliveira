@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -17,7 +17,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
 import { 
   Plus, Pencil, Trash2, FileText, Briefcase, Music, 
-  MessageSquare, Loader2, Home, LogOut, Play, Eye, Edit3, Image
+  MessageSquare, Loader2, Home, LogOut, Play, Eye, Edit3, Image, Pause, GripVertical
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -26,6 +26,23 @@ import StatsCard from '@/components/admin/StatsCard';
 import FileUpload from '@/components/admin/FileUpload';
 import { useFileUpload } from '@/hooks/useFileUpload';
 import BlogPreview from '@/components/admin/BlogPreview';
+import AudioPreview from '@/components/admin/AudioPreview';
+import SortableSongItem from '@/components/admin/SortableSongItem';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
 
 // Types
 interface BlogPost {
@@ -89,6 +106,16 @@ const Admin = () => {
   const [editingProject, setEditingProject] = useState<PortfolioProject | null>(null);
   const [editingSong, setEditingSong] = useState<PlaylistSong | null>(null);
   const [blogPreviewMode, setBlogPreviewMode] = useState(false);
+  const [playingSongId, setPlayingSongId] = useState<string | null>(null);
+  const tableAudioRef = useRef<HTMLAudioElement>(null);
+
+  // DnD sensors
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
 
   // Form states
   const [blogForm, setBlogForm] = useState({
@@ -263,6 +290,24 @@ const Admin = () => {
     onError: () => toast.error('Erro ao remover música'),
   });
 
+  // Reorder mutation
+  const reorderSongsMutation = useMutation({
+    mutationFn: async (updates: { id: string; order: number }[]) => {
+      for (const update of updates) {
+        const { error } = await supabase
+          .from('playlist_songs')
+          .update({ order: update.order })
+          .eq('id', update.id);
+        if (error) throw error;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-songs'] });
+      toast.success('Ordem atualizada!');
+    },
+    onError: () => toast.error('Erro ao reordenar'),
+  });
+
   // Reset forms
   const resetBlogForm = () => {
     setBlogForm({ title: '', slug: '', excerpt: '', content: '', category: '', image_url: '', published: false });
@@ -381,6 +426,38 @@ const Admin = () => {
       toast.success('Imagem enviada!');
     }
     return url;
+  };
+
+  // Handle drag end for reordering songs
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    
+    if (over && active.id !== over.id) {
+      const oldIndex = songs.findIndex(s => s.id === active.id);
+      const newIndex = songs.findIndex(s => s.id === over.id);
+      
+      const newOrder = arrayMove(songs, oldIndex, newIndex);
+      const updates = newOrder.map((song, index) => ({
+        id: song.id,
+        order: index + 1,
+      }));
+      
+      reorderSongsMutation.mutate(updates);
+    }
+  };
+
+  // Handle table audio playback
+  const handleTableAudioToggle = (song: PlaylistSong) => {
+    if (!song.audio_url || !tableAudioRef.current) return;
+    
+    if (playingSongId === song.id) {
+      tableAudioRef.current.pause();
+      setPlayingSongId(null);
+    } else {
+      tableAudioRef.current.src = song.audio_url;
+      tableAudioRef.current.play();
+      setPlayingSongId(song.id);
+    }
   };
 
   const handleSignOut = async () => {
@@ -965,6 +1042,13 @@ const Admin = () => {
                             label="Selecionar arquivo de áudio (MP3, WAV, etc.)"
                             icon="music"
                           />
+                          {/* Audio Preview */}
+                          {songForm.audio_url && (
+                            <AudioPreview 
+                              audioUrl={songForm.audio_url} 
+                              title={songForm.title || 'Preview do áudio'} 
+                            />
+                          )}
                         </div>
 
                         {/* Cover Upload Section */}
@@ -1040,61 +1124,61 @@ const Admin = () => {
                     <Loader2 className="h-8 w-8 animate-spin text-primary" />
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-border/50 overflow-hidden">
-                    <Table>
-                      <TableHeader>
-                        <TableRow className="bg-muted/30 hover:bg-muted/30">
-                          <TableHead className="font-semibold w-12">#</TableHead>
-                          <TableHead className="font-semibold">Título</TableHead>
-                          <TableHead className="font-semibold">Artista</TableHead>
-                          <TableHead className="font-semibold">Álbum</TableHead>
-                          <TableHead className="font-semibold">Áudio</TableHead>
-                          <TableHead className="font-semibold">Duração</TableHead>
-                          <TableHead className="text-right font-semibold">Ações</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {songs.map((song) => (
-                          <TableRow key={song.id} className="hover:bg-muted/20">
-                            <TableCell className="font-mono text-muted-foreground">{song.order}</TableCell>
-                            <TableCell className="font-medium">{song.title}</TableCell>
-                            <TableCell>{song.artist}</TableCell>
-                            <TableCell className="text-muted-foreground">{song.album || '-'}</TableCell>
-                            <TableCell>
-                              {song.audio_url ? (
-                                <Badge variant="default" className="bg-green-500/20 text-green-500 border-green-500/30">
-                                  <Play className="h-3 w-3 mr-1" />
-                                  Uploaded
-                                </Badge>
-                              ) : (
-                                <Badge variant="outline" className="text-muted-foreground">
-                                  Sem áudio
-                                </Badge>
+                  <>
+                    <audio ref={tableAudioRef} onEnded={() => setPlayingSongId(null)} className="hidden" />
+                    <div className="rounded-lg border border-border/50 overflow-hidden">
+                      <Table>
+                        <TableHeader>
+                          <TableRow className="bg-muted/30 hover:bg-muted/30">
+                            <TableHead className="font-semibold w-10"></TableHead>
+                            <TableHead className="font-semibold w-12">#</TableHead>
+                            <TableHead className="font-semibold">Título</TableHead>
+                            <TableHead className="font-semibold">Artista</TableHead>
+                            <TableHead className="font-semibold">Álbum</TableHead>
+                            <TableHead className="font-semibold">Áudio</TableHead>
+                            <TableHead className="font-semibold">Duração</TableHead>
+                            <TableHead className="text-right font-semibold">Ações</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <DndContext
+                          sensors={sensors}
+                          collisionDetection={closestCenter}
+                          onDragEnd={handleDragEnd}
+                        >
+                          <SortableContext
+                            items={songs.map(s => s.id)}
+                            strategy={verticalListSortingStrategy}
+                          >
+                            <TableBody>
+                              {songs.map((song) => (
+                                <SortableSongItem
+                                  key={song.id}
+                                  song={song}
+                                  onEdit={handleEditSong}
+                                  onDelete={(id) => deleteSongMutation.mutate(id)}
+                                  isPlaying={playingSongId === song.id}
+                                  onTogglePlay={handleTableAudioToggle}
+                                />
+                              ))}
+                              {songs.length === 0 && (
+                                <TableRow>
+                                  <TableCell colSpan={8} className="text-center text-muted-foreground py-12">
+                                    Nenhuma música encontrada
+                                  </TableCell>
+                                </TableRow>
                               )}
-                            </TableCell>
-                            <TableCell className="text-muted-foreground">{song.duration || '-'}</TableCell>
-                            <TableCell className="text-right">
-                              <div className="flex justify-end gap-1">
-                                <Button variant="ghost" size="icon" onClick={() => handleEditSong(song)} className="h-8 w-8">
-                                  <Pencil className="h-4 w-4" />
-                                </Button>
-                                <Button variant="ghost" size="icon" onClick={() => deleteSongMutation.mutate(song.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </div>
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                        {songs.length === 0 && (
-                          <TableRow>
-                            <TableCell colSpan={7} className="text-center text-muted-foreground py-12">
-                              Nenhuma música encontrada
-                            </TableCell>
-                          </TableRow>
-                        )}
-                      </TableBody>
-                    </Table>
-                  </div>
+                            </TableBody>
+                          </SortableContext>
+                        </DndContext>
+                      </Table>
+                    </div>
+                    {reorderSongsMutation.isPending && (
+                      <div className="flex items-center justify-center gap-2 mt-4 text-muted-foreground">
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span className="text-sm">Salvando ordem...</span>
+                      </div>
+                    )}
+                  </>
                 )}
               </CardContent>
             </Card>

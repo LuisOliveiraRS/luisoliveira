@@ -4,7 +4,7 @@ import { Play, Pause, Music, Clock, Heart, Volume2, SkipBack, SkipForward, Shuff
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
+
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -26,20 +26,30 @@ const Playlist = () => {
   const [volume, setVolume] = useState([75]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
   // Fetch songs from database
-  const { data: songs = [], isLoading } = useQuery({
+  const { data: songs = [], isLoading, error } = useQuery({
     queryKey: ['playlist-songs'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('playlist_songs')
         .select('*')
         .order('order', { ascending: true });
-      if (error) throw error;
+      if (error) {
+        console.error('Error fetching playlist songs:', error);
+        throw error;
+      }
+      console.log('Fetched songs:', data);
       return data as PlaylistSong[];
     },
+    staleTime: 0,
+    refetchOnMount: true,
   });
+
+  // Log for debugging
+  useEffect(() => {
+    console.log('Playlist state:', { isLoading, songs: songs.length, error });
+  }, [isLoading, songs, error]);
 
   // Set first track as current when songs load
   useEffect(() => {
@@ -177,8 +187,17 @@ const Playlist = () => {
           </div>
         )}
 
+        {/* Error State */}
+        {error && (
+          <div className="text-center py-16">
+            <Music className="h-16 w-16 mx-auto text-destructive/50 mb-4" />
+            <h3 className="text-xl font-semibold mb-2">Erro ao carregar músicas</h3>
+            <p className="text-muted-foreground">Por favor, tente novamente mais tarde.</p>
+          </div>
+        )}
+
         {/* Empty State */}
-        {!isLoading && songs.length === 0 && (
+        {!isLoading && !error && songs.length === 0 && (
           <div className="text-center py-16">
             <Music className="h-16 w-16 mx-auto text-muted-foreground/50 mb-4" />
             <h3 className="text-xl font-semibold mb-2">Nenhuma música ainda</h3>
@@ -187,12 +206,12 @@ const Playlist = () => {
         )}
 
         {/* Player Section */}
-        {!isLoading && songs.length > 0 && currentTrack && (
-          <section ref={ref} className="py-12">
+        {!isLoading && !error && songs.length > 0 && currentTrack && (
+          <section className="py-12">
             <div className="container mx-auto px-6">
               <div className="grid lg:grid-cols-3 gap-8">
                 {/* Now Playing */}
-                <div className={`lg:col-span-1 transition-all duration-700 ${isVisible ? animationVariants.visible : animationVariants.fadeRight}`}>
+                <div className="lg:col-span-1">
                   <div className="sticky top-24 p-6 rounded-3xl bg-card/80 backdrop-blur-sm border border-border/50">
                     <h3 className="font-display font-semibold text-lg mb-6 flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -287,7 +306,7 @@ const Playlist = () => {
                 </div>
 
                 {/* Playlist */}
-                <div className={`lg:col-span-2 transition-all duration-700 delay-200 ${isVisible ? animationVariants.visible : animationVariants.fadeLeft}`}>
+                <div className="lg:col-span-2">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-display font-semibold text-lg">
                       Todas as Músicas ({songs.length})

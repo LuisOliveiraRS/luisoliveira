@@ -7,7 +7,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Rocket, TrendingUp, Target, Zap, X } from "lucide-react";
 
-const EXTERNAL_URL = "https://exemplo.com/metodo-estrutura-360"; // TODO: substituir pela URL real
+const EXTERNAL_URL = "https://graus360.lovable.app/";
 
 export const WelcomePopup = () => {
   const [open, setOpen] = useState(true);

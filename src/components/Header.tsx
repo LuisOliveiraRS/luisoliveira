@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, Mail, Music, Store, Bitcoin } from "lucide-react";
+import { Menu, X, Phone, Mail, Music, Store, Bitcoin, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, useLocation } from "react-router-dom";
@@ -14,6 +14,7 @@ const navLinks = [
   { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
   { name: "CryptoHub", href: "https://crypto-atlas-lab.lovable.app/", isExternal: true, isHighlighted: true },
   { name: "Contato", href: "/#contato" },
+  { name: "Videoconferência", href: "/videoconferencia", isRoute: true },
 ];
 
 export const Header = () => {

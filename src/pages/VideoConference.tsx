@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Video, Copy, Check, LogIn, Plus, Users } from "lucide-react";
+import { Video, Copy, Check, LogIn, Plus, Users, ExternalLink, Loader2, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 declare global {
@@ -14,6 +14,8 @@ declare global {
   }
 }
 
+const JITSI_DOMAIN = "meet.jit.si";
+
 const generateRoomId = () => {
   return `lo-${Math.random().toString(36).substring(2, 10)}-${Date.now().toString(36)}`;
 };
@@ -21,6 +23,7 @@ const generateRoomId = () => {
 const VideoConference = () => {
   const { user, isLoading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const jitsiContainerRef = useRef<HTMLDivElement>(null);
   const jitsiApiRef = useRef<any>(null);
@@ -29,7 +32,8 @@ const VideoConference = () => {
   const [inputRoom, setInputRoom] = useState("");
   const [isInCall, setIsInCall] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [scriptLoaded, setScriptLoaded] = useState(false);
+  const [scriptStatus, setScriptStatus] = useState<"loading" | "loaded" | "error">("loading");
+  const [embedError, setEmbedError] = useState(false);
 
   useEffect(() => {
     if (!isLoading && !user) {
@@ -37,118 +41,147 @@ const VideoConference = () => {
     }
   }, [user, isLoading, navigate]);
 
+  // Load Jitsi script
   useEffect(() => {
-    if (document.querySelector('script[src="https://meet.jit.si/external_api.js"]')) {
-      setScriptLoaded(true);
+    if (window.JitsiMeetExternalAPI) {
+      setScriptStatus("loaded");
       return;
     }
+
+    const existing = document.querySelector('script[src*="external_api.js"]');
+    if (existing) {
+      // Script tag exists but may not have loaded yet
+      if (window.JitsiMeetExternalAPI) {
+        setScriptStatus("loaded");
+      } else {
+        existing.addEventListener("load", () => setScriptStatus("loaded"));
+        existing.addEventListener("error", () => setScriptStatus("error"));
+      }
+      return;
+    }
+
     const script = document.createElement("script");
-    script.src = "https://meet.jit.si/external_api.js";
+    script.src = `https://${JITSI_DOMAIN}/external_api.js`;
     script.async = true;
-    script.onload = () => setScriptLoaded(true);
-    document.head.appendChild(script);
-    return () => {
-      // Don't remove script on cleanup
+    script.onload = () => {
+      console.log("Jitsi script loaded successfully");
+      setScriptStatus("loaded");
     };
+    script.onerror = () => {
+      console.error("Failed to load Jitsi script");
+      setScriptStatus("error");
+    };
+    document.head.appendChild(script);
   }, []);
 
-  const startCall = useCallback(
+  const startEmbeddedCall = useCallback(
     (room: string) => {
-      if (!scriptLoaded || !jitsiContainerRef.current || !user) return;
-
-      if (jitsiApiRef.current) {
-        jitsiApiRef.current.dispose();
-        jitsiApiRef.current = null;
+      if (scriptStatus !== "loaded" || !jitsiContainerRef.current || !user) {
+        console.log("Cannot start embedded call:", { scriptStatus, hasContainer: !!jitsiContainerRef.current, hasUser: !!user });
+        return false;
       }
 
-      const displayName =
-        user.user_metadata?.full_name || user.email?.split("@")[0] || "Participante";
-
-      const api = new window.JitsiMeetExternalAPI("meet.jit.si", {
-        roomName: `LuisOliveiraDesign_${room}`,
-        parentNode: jitsiContainerRef.current,
-        width: "100%",
-        height: "100%",
-        configOverwrite: {
-          startWithAudioMuted: true,
-          startWithVideoMuted: false,
-          prejoinPageEnabled: false,
-          disableDeepLinking: true,
-          defaultLanguage: "ptBR",
-          toolbarButtons: [
-            "camera",
-            "chat",
-            "closedcaptions",
-            "desktop",
-            "download",
-            "embedmeeting",
-            "filmstrip",
-            "fullscreen",
-            "hangup",
-            "microphone",
-            "mute-everyone",
-            "mute-video-everyone",
-            "participants-pane",
-            "raisehand",
-            "recording",
-            "security",
-            "select-background",
-            "settings",
-            "shareaudio",
-            "sharedvideo",
-            "shortcuts",
-            "stats",
-            "tileview",
-            "toggle-camera",
-            "videoquality",
-          ],
-        },
-        interfaceConfigOverwrite: {
-          SHOW_JITSI_WATERMARK: false,
-          SHOW_WATERMARK_FOR_GUESTS: false,
-          DEFAULT_BACKGROUND: "#0a0a0a",
-          TOOLBAR_ALWAYS_VISIBLE: true,
-        },
-        userInfo: {
-          displayName,
-          email: user.email || "",
-        },
-      });
-
-      api.addEventListener("readyToClose", () => {
-        setIsInCall(false);
+      try {
         if (jitsiApiRef.current) {
           jitsiApiRef.current.dispose();
           jitsiApiRef.current = null;
         }
-      });
 
-      jitsiApiRef.current = api;
-      setRoomName(room);
-      setIsInCall(true);
+        const displayName =
+          user.user_metadata?.full_name || user.email?.split("@")[0] || "Participante";
+
+        const api = new window.JitsiMeetExternalAPI(JITSI_DOMAIN, {
+          roomName: `LuisOliveiraDesign_${room}`,
+          parentNode: jitsiContainerRef.current,
+          width: "100%",
+          height: "100%",
+          configOverwrite: {
+            startWithAudioMuted: true,
+            startWithVideoMuted: false,
+            prejoinPageEnabled: false,
+            disableDeepLinking: true,
+            defaultLanguage: "ptBR",
+          },
+          interfaceConfigOverwrite: {
+            SHOW_JITSI_WATERMARK: false,
+            SHOW_WATERMARK_FOR_GUESTS: false,
+            DEFAULT_BACKGROUND: "#0a0a0a",
+            TOOLBAR_ALWAYS_VISIBLE: true,
+          },
+          userInfo: {
+            displayName,
+            email: user.email || "",
+          },
+        });
+
+        api.addEventListener("readyToClose", () => {
+          setIsInCall(false);
+          setEmbedError(false);
+          if (jitsiApiRef.current) {
+            jitsiApiRef.current.dispose();
+            jitsiApiRef.current = null;
+          }
+        });
+
+        jitsiApiRef.current = api;
+        setRoomName(room);
+        setIsInCall(true);
+        setEmbedError(false);
+        return true;
+      } catch (err) {
+        console.error("Error starting Jitsi embed:", err);
+        setEmbedError(true);
+        return false;
+      }
     },
-    [scriptLoaded, user]
+    [scriptStatus, user]
   );
+
+  const openInNewTab = (room: string) => {
+    const url = `https://${JITSI_DOMAIN}/LuisOliveiraDesign_${room}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setRoomName(room);
+    setIsInCall(true);
+  };
 
   const handleCreateRoom = () => {
     const newRoom = generateRoomId();
-    startCall(newRoom);
+    if (scriptStatus === "loaded") {
+      const success = startEmbeddedCall(newRoom);
+      if (!success) {
+        openInNewTab(newRoom);
+      }
+    } else {
+      openInNewTab(newRoom);
+    }
   };
 
   const handleJoinRoom = () => {
-    if (!inputRoom.trim()) {
+    const room = inputRoom.trim();
+    if (!room) {
       toast({ title: "Digite o código da sala", variant: "destructive" });
       return;
     }
-    startCall(inputRoom.trim());
+    if (scriptStatus === "loaded") {
+      const success = startEmbeddedCall(room);
+      if (!success) {
+        openInNewTab(room);
+      }
+    } else {
+      openInNewTab(room);
+    }
   };
 
   const handleCopyLink = () => {
     const link = `${window.location.origin}/videoconferencia?sala=${roomName}`;
-    navigator.clipboard.writeText(link);
-    setCopied(true);
-    toast({ title: "Link copiado!" });
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(link).then(() => {
+      setCopied(true);
+      toast({ title: "Link copiado!" });
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {
+      // Fallback
+      toast({ title: "Não foi possível copiar", variant: "destructive" });
+    });
   };
 
   const handleLeave = () => {
@@ -157,19 +190,31 @@ const VideoConference = () => {
       jitsiApiRef.current = null;
     }
     setIsInCall(false);
+    setEmbedError(false);
     setRoomName("");
+  };
+
+  const handleOpenExternal = () => {
+    if (roomName) {
+      window.open(`https://${JITSI_DOMAIN}/LuisOliveiraDesign_${roomName}`, "_blank", "noopener,noreferrer");
+    }
   };
 
   // Auto-join from URL param
   useEffect(() => {
-    if (!scriptLoaded || !user) return;
-    const params = new URLSearchParams(window.location.search);
-    const sala = params.get("sala");
-    if (sala && !isInCall) {
-      startCall(sala);
+    if (!user || isInCall) return;
+    const sala = searchParams.get("sala");
+    if (sala) {
+      if (scriptStatus === "loaded") {
+        startEmbeddedCall(sala);
+      } else if (scriptStatus === "error") {
+        openInNewTab(sala);
+      }
+      // If still loading, wait
     }
-  }, [scriptLoaded, user, isInCall, startCall]);
+  }, [scriptStatus, user, isInCall, searchParams, startEmbeddedCall]);
 
+  // Cleanup
   useEffect(() => {
     return () => {
       if (jitsiApiRef.current) {
@@ -208,15 +253,32 @@ const VideoConference = () => {
                 </p>
               </div>
 
+              {scriptStatus === "loading" && (
+                <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Carregando recursos de videoconferência...
+                </div>
+              )}
+
+              {scriptStatus === "error" && (
+                <div className="flex items-center gap-2 text-sm text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-lg px-4 py-3">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>A sala será aberta em uma nova aba para melhor compatibilidade.</span>
+                </div>
+              )}
+
               <div className="space-y-4">
                 <Button
                   variant="glow"
                   size="xl"
                   className="w-full"
                   onClick={handleCreateRoom}
-                  disabled={!scriptLoaded}
                 >
-                  <Plus className="w-5 h-5 mr-2" />
+                  {scriptStatus === "error" ? (
+                    <ExternalLink className="w-5 h-5 mr-2" />
+                  ) : (
+                    <Plus className="w-5 h-5 mr-2" />
+                  )}
                   Criar Nova Sala
                 </Button>
 
@@ -234,7 +296,7 @@ const VideoConference = () => {
                     onKeyDown={(e) => e.key === "Enter" && handleJoinRoom()}
                     className="flex-1"
                   />
-                  <Button variant="outline" onClick={handleJoinRoom} disabled={!scriptLoaded}>
+                  <Button variant="outline" onClick={handleJoinRoom}>
                     <LogIn className="w-4 h-4 mr-2" />
                     Entrar
                   </Button>
@@ -268,12 +330,25 @@ const VideoConference = () => {
                   {copied ? <Check className="w-4 h-4 mr-1" /> : <Copy className="w-4 h-4 mr-1" />}
                   {copied ? "Copiado" : "Copiar Link"}
                 </Button>
+                <Button variant="outline" size="sm" onClick={handleOpenExternal}>
+                  <ExternalLink className="w-4 h-4 mr-1" />
+                  Abrir no Navegador
+                </Button>
                 <Button variant="destructive" size="sm" onClick={handleLeave}>
                   Sair da Sala
                 </Button>
               </div>
             </div>
             <div ref={jitsiContainerRef} className="flex-1 min-h-[60vh]" />
+            {embedError && (
+              <div className="p-4 text-center">
+                <p className="text-muted-foreground mb-3">Não foi possível carregar a sala embutida.</p>
+                <Button variant="glow" onClick={handleOpenExternal}>
+                  <ExternalLink className="w-4 h-4 mr-2" />
+                  Abrir Sala no Navegador
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </main>

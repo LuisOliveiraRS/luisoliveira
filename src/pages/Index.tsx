@@ -8,12 +8,12 @@ import { BlogSection } from "@/components/BlogSection";
 import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
-import { WelcomePopup } from "@/components/WelcomePopup";
+// import { WelcomePopup } from "@/components/WelcomePopup";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <WelcomePopup />
+      {/* <WelcomePopup /> */}
       <Header />
       <main>
         <HeroSection />

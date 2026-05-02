@@ -215,7 +215,7 @@ const Services = () => {
 
                       <div className="mt-8 pt-6 border-t border-border/50">
                         <div className="flex items-center justify-between">
-                          <span className="text-muted-foreground text-sm">Investimento</span>
+                          <span className="text-muted-foreground text-sm">Orçamento</span>
                           <span className="font-display font-bold text-xl text-foreground">{service.price}</span>
                         </div>
                       </div>

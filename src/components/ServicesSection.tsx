@@ -10,7 +10,7 @@ const services = [
     description: "Sites modernos, responsivos e fáceis de navegar, personalizados de acordo com a identidade da sua marca.",
     features: ["Design Responsivo", "SEO Otimizado", "Alta Performance", "UX/UI Profissional"],
     gradient: "from-primary to-cyan-500",
-    price: "A partir de R$ 1.500",
+    price: "Sob Consulta",
   },
   {
     icon: ShoppingCart,
@@ -19,7 +19,7 @@ const services = [
     description: "Plataformas de vendas online completas com gestão de produtos, pagamentos e entregas integrados.",
     features: ["Carrinho Inteligente", "Múltiplos Pagamentos", "Gestão de Estoque", "Dashboard Admin"],
     gradient: "from-cyan-500 to-blue-500",
-    price: "A partir de R$ 3.000",
+    price: "Sob Consulta",
   },
   {
     icon: Palette,
@@ -28,7 +28,7 @@ const services = [
     description: "Criamos uma identidade de marca consistente e atraente que conecta sua empresa ao público-alvo.",
     features: ["Logo Design", "Manual de Marca", "Papelaria Completa", "Aplicações Digitais"],
     gradient: "from-blue-500 to-violet-500",
-    price: "A partir de R$ 800",
+    price: "Sob Consulta",
   },
   {
     icon: Share2,
@@ -37,7 +37,7 @@ const services = [
     description: "Estratégias digitais personalizadas para aumentar seu alcance e engajamento nas redes.",
     features: ["Calendário Editorial", "Design de Posts", "Stories e Reels", "Relatórios Mensais"],
     gradient: "from-violet-500 to-accent",
-    price: "A partir de R$ 600/mês",
+    price: "Sob Consulta",
   },
   {
     icon: Megaphone,
@@ -46,7 +46,7 @@ const services = [
     description: "Campanhas de marketing para gerar crescimento, engajamento e conversões para seu negócio.",
     features: ["Google Ads", "Meta Ads", "E-mail Marketing", "Remarketing"],
     gradient: "from-accent to-orange-500",
-    price: "A partir de R$ 1.000/mês",
+    price: "Sob Consulta",
   },
   {
     icon: Code,

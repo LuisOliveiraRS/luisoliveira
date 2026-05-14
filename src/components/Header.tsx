@@ -14,7 +14,7 @@ const navLinks = [
   { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
   { name: "CryptoHub", href: "https://crypto-atlas-lab.lovable.app/", isExternal: true, isHighlighted: true },
   { name: "Contato", href: "/#contato" },
-  { name: "Videoconferência", href: "/videoconferencia", isRoute: true },
+  { name: "Videoconferência", href: "https://gobrunch.com/wmpxbn", isExternal: true },
 ];
 
 export const Header = () => {

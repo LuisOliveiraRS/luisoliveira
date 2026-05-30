@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { ClaudeCodeSection } from "@/components/ClaudeCodeSection";
 import { TechSection } from "@/components/TechSection";
 import { PortfolioSection } from "@/components/PortfolioSection";
 import { BlogSection } from "@/components/BlogSection";
@@ -20,10 +21,11 @@ const Index = () => {
       <main>
         <HeroSection />
         <ServicesSection />
+        <ClaudeCodeSection />
         <TechSection />
         <PortfolioSection />
         <BlogSection />
-        
+
         <FAQSection />
         <CTASection />
       </main>
@@ -33,3 +35,4 @@ const Index = () => {
 };
 
 export default Index;
+

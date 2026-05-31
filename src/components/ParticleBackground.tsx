@@ -60,7 +60,7 @@ export const ParticleBackground = () => {
         // Draw particle
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(175, 80%, 50%, ${particle.opacity})`;
+        ctx.fillStyle = `hsla(20, 92%, 56%, ${particle.opacity})`;
         ctx.fill();
 
         // Draw connections

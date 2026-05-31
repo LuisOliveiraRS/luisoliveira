@@ -6,6 +6,66 @@ import { Lightbox } from "@/components/Lightbox";
 
 const projects = [
   {
+    name: "Grundemann",
+    url: "https://www.grundemann.com.br",
+    category: "Website Institucional",
+    description: "Site institucional com presença digital sólida e identidade visual consistente.",
+    images: [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&h=600&fit=crop",
+    ],
+    tags: ["Institucional", "Branding", "Responsivo"],
+  },
+  {
+    name: "Aline Toniolo Psicóloga",
+    url: "https://www.alinetoniolo.com.br",
+    category: "Landing Page",
+    description: "Site profissional para psicóloga com foco em conversão e agendamento de consultas.",
+    images: [
+      "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop",
+    ],
+    tags: ["Saúde", "Landing Page", "Profissional"],
+  },
+  {
+    name: "R.WIZE Brasil",
+    url: "https://rwize-brasil.lovable.app/",
+    category: "Website Corporativo",
+    description: "Plataforma corporativa moderna com design inovador e tecnologia de ponta.",
+    images: [
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=600&fit=crop",
+    ],
+    tags: ["Corporativo", "Inovação", "B2B"],
+  },
+  {
+    name: "Quantum Signals",
+    url: "https://quantumsignal.lovable.app/",
+    category: "Sistema Web",
+    description: "Plataforma de sinais com dashboard em tempo real e análises avançadas.",
+    images: [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
+    ],
+    tags: ["Dashboard", "Trading", "Tempo Real"],
+  },
+  {
+    name: "Lourdes Trindade Corretora",
+    url: "https://trindadeimoveis.lovable.app/",
+    category: "Website Institucional",
+    description: "Site imobiliário com catálogo de imóveis e contato direto via WhatsApp.",
+    images: [
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=600&fit=crop",
+    ],
+    tags: ["Imobiliário", "Catálogo", "WhatsApp"],
+  },
+  {
     name: "N4M Serviços",
     url: "http://n4mservicos.com.br/",
     category: "Website Institucional",
@@ -40,42 +100,6 @@ const projects = [
       "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=600&fit=crop",
     ],
     tags: ["Corporativo", "Catálogo", "B2B"],
-  },
-  {
-    name: "Farmácia Matéria Prima",
-    url: "#",
-    category: "E-commerce",
-    description: "Loja virtual completa com gestão de estoque e múltiplos pagamentos.",
-    images: [
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&h=600&fit=crop",
-    ],
-    tags: ["E-commerce", "Pagamentos", "Estoque"],
-  },
-  {
-    name: "Studio Wellness",
-    url: "#",
-    category: "Landing Page",
-    description: "Landing page de alta conversão para estúdio de bem-estar.",
-    images: [
-      "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop",
-    ],
-    tags: ["Landing Page", "Conversão", "Saúde"],
-  },
-  {
-    name: "TechStart Solutions",
-    url: "#",
-    category: "Sistema Web",
-    description: "Dashboard administrativo com relatórios em tempo real e automações.",
-    images: [
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
-    ],
-    tags: ["Dashboard", "Sistema", "Automação"],
   },
 ];
 

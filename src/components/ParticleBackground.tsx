@@ -73,7 +73,7 @@ export const ParticleBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particle.x, particle.y);
             ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `hsla(175, 80%, 50%, ${0.15 * (1 - distance / 120)})`;
+            ctx.strokeStyle = `hsla(28, 95%, 60%, ${0.15 * (1 - distance / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

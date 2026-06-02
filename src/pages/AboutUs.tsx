@@ -1,4 +1,5 @@
 import { Header } from "@/components/Header";
+import luisOliveiraPhoto from "@/assets/luis-oliveira.jpg.asset.json";
 import { Footer } from "@/components/Footer";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 import { Users, Target, Award, Heart, Lightbulb, Rocket, Calendar, MapPin, Linkedin, Mail } from "lucide-react";

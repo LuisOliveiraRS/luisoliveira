@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import luisOliveiraPhoto from "@/assets/luis-oliveira.jpg.asset.json";
+import samuelOliveiraPhoto from "@/assets/samuel-oliveira.png.asset.json";
 import { Footer } from "@/components/Footer";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 import { Users, Target, Award, Heart, Lightbulb, Rocket, Calendar, MapPin, Linkedin, Mail } from "lucide-react";
@@ -80,12 +81,12 @@ const team = [
     email: "ana@luisoliveira.com.br",
   },
   {
-    name: "Rafael Santos",
+    name: "Samuel Oliveira",
     role: "Desenvolvedor Full Stack",
     bio: "Expert em tecnologias modernas de desenvolvimento, construindo aplicações robustas e escaláveis.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face",
+    image: samuelOliveiraPhoto.url,
     linkedin: "#",
-    email: "rafael@luisoliveira.com.br",
+    email: "samuel@luisoliveira.com.br",
   },
   {
     name: "Mariana Silva",

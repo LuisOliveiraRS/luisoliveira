@@ -67,7 +67,7 @@ const team = [
     name: "Luis Oliveira",
     role: "Fundador & CEO",
     bio: "Mais de 10 anos de experiência em desenvolvimento web e design digital. Apaixonado por criar soluções que transformam negócios.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+    image: luisOliveiraPhoto.url,
     linkedin: "#",
     email: "luis@luisoliveira.com.br",
   },

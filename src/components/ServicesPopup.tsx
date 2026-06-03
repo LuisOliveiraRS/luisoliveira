@@ -53,7 +53,7 @@ export const ServicesPopup = () => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-2xl p-0 overflow-hidden border-primary/40 bg-transparent shadow-2xl shadow-primary/40 max-h-[95dvh]">
         <div className="relative bg-gradient-to-br from-background via-card to-background border border-border/50 rounded-lg overflow-hidden flex flex-col max-h-[95dvh]">
-          {/* Close - always visible sticky */}
+          {/* Close - always visible */}
           <button
             onClick={() => setOpen(false)}
             className="absolute right-3 top-3 z-30 rounded-full p-2 bg-secondary/80 backdrop-blur-md border border-border/60 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors shadow-lg"
@@ -62,11 +62,9 @@ export const ServicesPopup = () => {
             <X className="h-5 w-5" />
           </button>
 
-          <div className="relative z-[1] p-5 sm:p-9 space-y-5 overflow-y-auto overscroll-contain scrollbar-thin">
+          <div className="relative z-[1] p-5 sm:p-9 space-y-5 overflow-y-auto overscroll-contain">
             {/* Badge */}
             <div className="flex justify-center pt-2">
-            {/* Badge */}
-            <div className="flex justify-center">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary text-xs font-semibold uppercase tracking-wider">
                 <Sparkles className="h-3.5 w-3.5" />
                 Tecnologia que gera resultados
@@ -150,7 +148,7 @@ export const ServicesPopup = () => {
             </div>
 
             {/* CTA */}
-            <div className="space-y-3">
+            <div className="space-y-3 pb-2">
               <Button
                 variant="hero"
                 size="lg"

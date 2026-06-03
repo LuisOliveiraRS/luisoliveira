@@ -51,23 +51,20 @@ export const ServicesPopup = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-2xl p-0 overflow-hidden border-primary/40 bg-transparent shadow-2xl shadow-primary/40">
-        <div className="relative bg-gradient-to-br from-background via-card to-background border border-border/50 rounded-lg overflow-hidden">
-          {/* Glow effects */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[220px] bg-primary/30 blur-[100px] rounded-full pointer-events-none" />
-          <div className="absolute -bottom-20 -right-20 w-72 h-72 bg-accent/25 blur-[80px] rounded-full pointer-events-none" />
-          <div className="absolute top-1/2 -left-20 w-60 h-60 bg-primary/20 blur-[80px] rounded-full pointer-events-none" />
-
-          {/* Close */}
+      <DialogContent className="max-w-2xl p-0 overflow-hidden border-primary/40 bg-transparent shadow-2xl shadow-primary/40 max-h-[95dvh]">
+        <div className="relative bg-gradient-to-br from-background via-card to-background border border-border/50 rounded-lg overflow-hidden flex flex-col max-h-[95dvh]">
+          {/* Close - always visible sticky */}
           <button
             onClick={() => setOpen(false)}
-            className="absolute right-3 top-3 z-20 rounded-full p-1.5 bg-secondary/60 backdrop-blur-sm border border-border/50 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            className="absolute right-3 top-3 z-30 rounded-full p-2 bg-secondary/80 backdrop-blur-md border border-border/60 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors shadow-lg"
             aria-label="Fechar"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
 
-          <div className="relative z-[1] p-7 sm:p-9 space-y-6">
+          <div className="relative z-[1] p-5 sm:p-9 space-y-5 overflow-y-auto overscroll-contain scrollbar-thin">
+            {/* Badge */}
+            <div className="flex justify-center pt-2">
             {/* Badge */}
             <div className="flex justify-center">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary text-xs font-semibold uppercase tracking-wider">

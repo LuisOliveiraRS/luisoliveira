@@ -2,10 +2,10 @@ import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, Store, Bit
 import { Link } from "react-router-dom";
 
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter" },
+  { icon: Facebook, href: "https://www.facebook.com/luis.oliveira.9659", label: "Facebook" },
+  { icon: Instagram, href: "https://www.instagram.com/luisoliveira_2020/", label: "Instagram" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/luis-oliveira-virtualview/", label: "LinkedIn" },
+  { icon: Twitter, href: "https://x.com/LuisOliveira_rs", label: "Twitter" },
 ];
 
 const quickLinks = [

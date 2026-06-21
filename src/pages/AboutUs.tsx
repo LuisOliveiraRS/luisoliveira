@@ -36,6 +36,16 @@ const timeline = [
     title: "Inovação Contínua",
     description: "Lançamento de novas soluções com IA generativa e automação, liderando a transformação digital no sul do Brasil.",
   },
+  {
+    year: "2025",
+    title: "IA Avançada & Agentes",
+    description: "Desenvolvimento de agentes de IA autônomos e integração de modelos multimodais, revolucionando a interação digital dos nossos clientes.",
+  },
+  {
+    year: "2026",
+    title: "Liderança em IA & Automação",
+    description: "Consolidação como referência em soluções inteligentes no Brasil, com projetos que combinam IA generativa, automação e experiência do usuário.",
+  },
 ];
 
 const values = [

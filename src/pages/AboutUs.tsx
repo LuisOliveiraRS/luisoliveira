@@ -77,7 +77,7 @@ const team = [
     role: "Fundador & CEO",
     bio: "Mais de 12 anos de experiência em desenvolvimento web e design digital. Apaixonado por criar soluções que transformam negócios.",
     image: "/team/luis-oliveira.jpg",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/luis-oliveira-virtualview/",
     email: "luis@luisoliveira.com.br",
   },
   {

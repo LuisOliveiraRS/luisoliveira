@@ -107,9 +107,9 @@ const team = [
 ];
 
 const stats = [
-  { value: 10, suffix: "+", label: "Anos de Experiência" },
-  { value: 200, suffix: "+", label: "Projetos Entregues" },
-  { value: 150, suffix: "+", label: "Clientes Satisfeitos" },
+  { value: 12, suffix: "+", label: "Anos de Experiência" },
+  { value: 250, suffix: "+", label: "Projetos Entregues" },
+  { value: 180, suffix: "+", label: "Clientes Satisfeitos" },
   { value: 98, suffix: "%", label: "Taxa de Satisfação" },
 ];
 

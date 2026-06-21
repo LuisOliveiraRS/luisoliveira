@@ -77,7 +77,7 @@ const team = [
     role: "Fundador & CEO",
     bio: "Mais de 12 anos de experiência em desenvolvimento web e design digital. Apaixonado por criar soluções que transformam negócios.",
     image: "/team/luis-oliveira.jpg",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/luis-oliveira-virtualview/",
     email: "luis@luisoliveira.com.br",
   },
   {
@@ -293,6 +293,8 @@ export default function AboutUs() {
                       <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-4">
                         <a
                           href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="w-12 h-12 rounded-full bg-background/20 backdrop-blur flex items-center justify-center text-primary-foreground hover:bg-background/30 transition-colors"
                         >
                           <Linkedin className="w-5 h-5" />

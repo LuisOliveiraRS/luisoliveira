@@ -36,6 +36,16 @@ const timeline = [
     title: "Inovação Contínua",
     description: "Lançamento de novas soluções com IA generativa e automação, liderando a transformação digital no sul do Brasil.",
   },
+  {
+    year: "2025",
+    title: "IA Avançada & Agentes",
+    description: "Desenvolvimento de agentes de IA autônomos e integração de modelos multimodais, revolucionando a interação digital dos nossos clientes.",
+  },
+  {
+    year: "2026",
+    title: "Liderança em IA & Automação",
+    description: "Consolidação como referência em soluções inteligentes no Brasil, com projetos que combinam IA generativa, automação e experiência do usuário.",
+  },
 ];
 
 const values = [
@@ -65,7 +75,7 @@ const team = [
   {
     name: "Luis Oliveira",
     role: "Fundador & CEO",
-    bio: "Mais de 10 anos de experiência em desenvolvimento web e design digital. Apaixonado por criar soluções que transformam negócios.",
+    bio: "Mais de 12 anos de experiência em desenvolvimento web e design digital. Apaixonado por criar soluções que transformam negócios.",
     image: "/team/luis-oliveira.jpg",
     linkedin: "#",
     email: "luis@luisoliveira.com.br",
@@ -97,9 +107,9 @@ const team = [
 ];
 
 const stats = [
-  { value: 10, suffix: "+", label: "Anos de Experiência" },
-  { value: 200, suffix: "+", label: "Projetos Entregues" },
-  { value: 150, suffix: "+", label: "Clientes Satisfeitos" },
+  { value: 12, suffix: "+", label: "Anos de Experiência" },
+  { value: 250, suffix: "+", label: "Projetos Entregues" },
+  { value: 180, suffix: "+", label: "Clientes Satisfeitos" },
   { value: 98, suffix: "%", label: "Taxa de Satisfação" },
 ];
 
@@ -131,7 +141,7 @@ export default function AboutUs() {
                 <span className="gradient-text">Nossa História</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                Há mais de uma década transformando ideias em soluções digitais inovadoras. 
+                Há mais de 12 anos transformando ideias em soluções digitais inovadoras. 
                 Somos movidos pela paixão de criar experiências que fazem a diferença.
               </p>
             </div>

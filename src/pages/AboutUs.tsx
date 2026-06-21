@@ -141,7 +141,7 @@ export default function AboutUs() {
                 <span className="gradient-text">Nossa História</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                Há mais de uma década transformando ideias em soluções digitais inovadoras. 
+                Há mais de 12 anos transformando ideias em soluções digitais inovadoras. 
                 Somos movidos pela paixão de criar experiências que fazem a diferença.
               </p>
             </div>

@@ -16,10 +16,9 @@ import {
   FileText,
 } from "lucide-react";
 import claudeLogo from "@/assets/claude-code-logo.png";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const STORAGE_KEY = "services-popup-shown-v2";
-const WHATSAPP_URL =
-  "https://wa.me/5551981772612?text=Ol%C3%A1!%20Gostaria%20de%20uma%20an%C3%A1lise%20de%20neg%C3%B3cio%20com%20or%C3%A7amento%20e%20saber%20mais%20sobre%20Claude%20Code.";
 
 const services = [
   { icon: Globe, label: "Sites e Landing Pages" },

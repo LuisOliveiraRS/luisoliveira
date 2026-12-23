@@ -1,6 +1,7 @@
 import { Globe, Palette, Share2, Megaphone, ShoppingCart, Code, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
+import { WHATSAPP_MESSAGES, WHATSAPP_URL, whatsappUrl } from "@/lib/whatsapp";
 
 const services = [
   {
@@ -58,6 +59,15 @@ const services = [
     price: "Sob consulta",
   },
 ];
+
+const serviceMessages: Record<string, string> = {
+  "Web Design": WHATSAPP_MESSAGES.webDesign,
+  "E-commerce": WHATSAPP_MESSAGES.ecommerce,
+  Branding: WHATSAPP_MESSAGES.branding,
+  "Redes Sociais": WHATSAPP_MESSAGES.socialMedia,
+  "Marketing Digital": WHATSAPP_MESSAGES.marketing,
+  "Sistemas Web": WHATSAPP_MESSAGES.webSystems,
+};
 
 export const ServicesSection = () => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
@@ -131,7 +141,7 @@ export const ServicesSection = () => {
                 <div className="pt-4 border-t border-border/50 flex items-center justify-between">
                   <span className="text-lg font-display font-semibold text-foreground">{service.price}</span>
                   <Button variant="ghost" size="sm" className="text-primary hover:text-primary group/btn" asChild>
-                    <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+                    <a href={whatsappUrl(serviceMessages[service.title])} target="_blank" rel="noopener noreferrer">
                       Saiba mais
                       <ArrowRight className="w-4 h-4 ml-1 group-hover/btn:translate-x-1 transition-transform" />
                     </a>
@@ -151,7 +161,7 @@ export const ServicesSection = () => {
             Não encontrou o que procura? Temos soluções personalizadas para o seu projeto.
           </p>
           <Button variant="hero" size="lg" asChild>
-            <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               Solicitar Orçamento Personalizado
               <ArrowRight className="w-5 h-5 ml-2" />
             </a>

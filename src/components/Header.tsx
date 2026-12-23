@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, Mail, Music, Store, Bitcoin, Video } from "lucide-react";
+import { Menu, X, Phone, Mail, Music, Store, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link, useLocation } from "react-router-dom";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const navLinks = [
   { name: "Home", href: "/#home" },
@@ -10,11 +11,9 @@ const navLinks = [
   { name: "Serviços", href: "/servicos", isRoute: true },
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
-  { name: "Blog", href: "/#blog" },
-  { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true },
-  { name: "CryptoHub", href: "https://crypto-atlas-lab.lovable.app/", isExternal: true, isHighlighted: true },
+  { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true, icon: Store },
   { name: "Contato", href: "/#contato" },
-  { name: "Videoconferência", href: "https://gobrunch.com/wmpxbn", isExternal: true },
+  { name: "Videoconferência", href: "https://gobrunch.com/wmpxbn", isExternal: true, icon: Video },
 ];
 
 export const Header = () => {
@@ -52,7 +51,7 @@ export const Header = () => {
               suporte@luisoliveira.com.br
             </a>
           </div>
-          <span className="text-primary font-medium">Suporte 24h / 7 dias</span>
+          <span className="text-primary font-medium">Atendimento em horário comercial</span>
         </div>
       </div>
 
@@ -88,17 +87,11 @@ export const Header = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`transition-colors font-medium relative group flex items-center gap-1 ${
-                      link.isHighlighted 
-                        ? "text-amber-400 hover:text-amber-300 font-bold" 
-                        : "text-muted-foreground hover:text-primary"
-                    }`}
+                    className="transition-colors font-medium relative group flex items-center gap-1 text-muted-foreground hover:text-primary"
                   >
-                    {link.isHighlighted ? <Bitcoin className="w-4 h-4" /> : <Store className="w-4 h-4" />}
+                    <link.icon className="w-4 h-4" />
                     {link.name}
-                    <span className={`absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
-                      link.isHighlighted ? "bg-amber-400" : "bg-primary"
-                    }`} />
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full bg-primary" />
                   </a>
                 ) : link.isRoute ? (
                   <Link
@@ -135,7 +128,7 @@ export const Header = () => {
             <div className="hidden lg:flex items-center gap-3">
               <ThemeToggle />
               <Button variant="glow" size="lg" asChild>
-                <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   Fale Conosco
                 </a>
               </Button>
@@ -146,6 +139,7 @@ export const Header = () => {
               <ThemeToggle />
               <button
                 className="text-foreground p-2"
+                aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -165,14 +159,10 @@ export const Header = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`transition-colors font-medium py-2 flex items-center gap-2 ${
-                      link.isHighlighted 
-                        ? "text-amber-400 hover:text-amber-300 font-bold" 
-                        : "text-foreground hover:text-primary"
-                    }`}
+                    className="transition-colors font-medium py-2 flex items-center gap-2 text-foreground hover:text-primary"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    {link.isHighlighted ? <Bitcoin className="w-4 h-4" /> : <Store className="w-4 h-4" />}
+                    <link.icon className="w-4 h-4" />
                     {link.name}
                   </a>
                 ) : link.isRoute ? (
@@ -204,7 +194,7 @@ export const Header = () => {
                 Playlist
               </Link>
               <Button variant="glow" size="lg" className="mt-4" asChild>
-                <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   Fale Conosco
                 </a>
               </Button>

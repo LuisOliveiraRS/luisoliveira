@@ -1,19 +1,10 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ParticleBackground } from "@/components/ParticleBackground";
-import { useTypingAnimation } from "@/hooks/useTypingAnimation";
-import { useCounterAnimation } from "@/hooks/useCounterAnimation";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 import heroBg from "@/assets/hero-services-bg.jpg";
 
-const typingTexts = ["Soluções Digitais", "Experiências Únicas", "Resultados Reais", "Inovação com IA"];
-
 export const HeroSection = () => {
-  const typedText = useTypingAnimation(typingTexts, 80, 40, 2500);
-  const { ref: statsRef, isVisible: statsVisible } = useScrollAnimation({ threshold: 0.5 });
-  
-  const yearsCount = useCounterAnimation(10, statsVisible, 2000);
-  const projectsCount = useCounterAnimation(200, statsVisible, 2000);
 
   return (
     <section
@@ -48,15 +39,10 @@ export const HeroSection = () => {
           </div>
 
           {/* Main heading */}
-          <h1 className="font-display font-bold text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            Transformamos{" "}
-            <span className="gradient-text">Ideias</span>
+          <h1 className="font-display font-bold text-4xl md:text-6xl lg:text-6xl mb-6 leading-tight animate-fade-in" style={{ animationDelay: '0.1s' }}>
+            Criação de <span className="gradient-text">Sites e Lojas Virtuais</span>
             <br />
-            em{" "}
-            <span className="gradient-text inline-block min-w-[280px] md:min-w-[400px]">
-              {typedText}
-              <span className="animate-pulse text-primary">|</span>
-            </span>
+            em São Leopoldo e Vale do Sinos
           </h1>
 
           {/* Subtitle */}
@@ -68,7 +54,7 @@ export const HeroSection = () => {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
             <Button variant="hero" size="xl" className="group" asChild>
-              <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 Solicite um Orçamento
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
@@ -80,24 +66,11 @@ export const HeroSection = () => {
             </Button>
           </div>
 
-          {/* Stats */}
-          <div ref={statsRef} className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-border/30 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.4s' }}>
-            <div className="text-center group cursor-default">
-              <div className="font-display font-bold text-3xl md:text-4xl text-primary group-hover:scale-110 transition-transform">
-                {yearsCount}+
-              </div>
-              <div className="text-sm text-muted-foreground mt-1">Anos de Experiência</div>
-            </div>
-            <div className="text-center group cursor-default">
-              <div className="font-display font-bold text-3xl md:text-4xl text-primary group-hover:scale-110 transition-transform">
-                {projectsCount}+
-              </div>
-              <div className="text-sm text-muted-foreground mt-1">Projetos Entregues</div>
-            </div>
-            <div className="text-center group cursor-default">
-              <div className="font-display font-bold text-3xl md:text-4xl text-primary group-hover:scale-110 transition-transform">24/7</div>
-              <div className="text-sm text-muted-foreground mt-1">Suporte Disponível</div>
-            </div>
+          {/* Informações de atendimento */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 pt-8 border-t border-border/30 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: '0.4s' }}>
+            <div className="text-center text-sm text-muted-foreground">Atendimento em horário comercial</div>
+            <div className="text-center text-sm text-muted-foreground">Orçamento pelo WhatsApp</div>
+            <div className="text-center text-sm text-muted-foreground">São Leopoldo · Vale do Sinos · Litoral</div>
           </div>
         </div>
       </div>

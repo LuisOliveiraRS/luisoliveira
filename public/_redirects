@@ -1,0 +1,11 @@
+/ /index.html 200
+/sobre /index.html 200
+/servicos /index.html 200
+/privacidade /index.html 200
+/termos /index.html 200
+/playlist /index.html 200
+/auth /index.html 200
+/admin /index.html 200
+/videoconferencia /index.html 200
+/blog/* /index.html 200
+/* /404.html 404

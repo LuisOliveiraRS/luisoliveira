@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Calendar, User, Clock, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { Helmet } from 'react-helmet-async';
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -90,14 +91,18 @@ const BlogPost = () => {
   if (!post) {
     return (
       <div className="min-h-screen bg-background">
+        <Helmet>
+          <title>Artigo não encontrado | Luis Oliveira</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
         <Header />
         <main className="container mx-auto px-4 py-20 text-center">
           <h1 className="text-4xl font-bold mb-4">Artigo não encontrado</h1>
           <p className="text-muted-foreground mb-8">O artigo que você procura não existe ou foi removido.</p>
           <Button asChild>
-            <Link to="/#blog">
+            <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Voltar ao blog
+              Voltar para a página inicial
             </Link>
           </Button>
         </main>
@@ -114,9 +119,9 @@ const BlogPost = () => {
         {/* Breadcrumb */}
         <div className="mb-8">
           <Button variant="ghost" asChild className="p-0 h-auto hover:bg-transparent">
-            <Link to="/#blog" className="flex items-center text-muted-foreground hover:text-primary transition-colors">
+            <Link to="/" className="flex items-center text-muted-foreground hover:text-primary transition-colors">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Voltar ao blog
+              Voltar para a página inicial
             </Link>
           </Button>
         </div>

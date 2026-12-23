@@ -1,5 +1,6 @@
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, Store, Bitcoin } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, Store, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const socialLinks = [
   { icon: Facebook, href: "https://www.facebook.com/luis.oliveira.9659", label: "Facebook" },
@@ -15,7 +16,6 @@ const quickLinks = [
   { name: "Tecnologia", href: "/#tecnologia" },
   { name: "Portfólio", href: "/#portfolio" },
   { name: "Beat Store", href: "https://mybeatstore.lovable.app/", isExternal: true, icon: Store },
-  { name: "CryptoHub", href: "https://crypto-atlas-lab.lovable.app/", isExternal: true, isHighlighted: true, icon: Bitcoin },
   { name: "Playlist", href: "/playlist", isRoute: true },
 ];
 
@@ -78,11 +78,7 @@ export const Footer = () => {
                         href={link.href} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className={`transition-colors text-sm flex items-center gap-1.5 ${
-                          link.isHighlighted 
-                            ? "text-amber-400 hover:text-amber-300 font-medium" 
-                            : "text-muted-foreground hover:text-primary"
-                        }`}
+                        className="transition-colors text-sm flex items-center gap-1.5 text-muted-foreground hover:text-primary"
                       >
                         {link.icon && <link.icon className="w-3.5 h-3.5" />}
                         {link.name}
@@ -118,6 +114,12 @@ export const Footer = () => {
               <h4 className="font-display font-semibold text-foreground mb-6">Contato</h4>
               <ul className="space-y-4">
                 <li>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm">
+                    <MessageCircle className="w-5 h-5 text-primary" />
+                    Orçamento pelo WhatsApp
+                  </a>
+                </li>
+                <li>
                   <a href="tel:+5551981772612" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors text-sm">
                     <Phone className="w-5 h-5 text-primary" />
                     +55 51 981772612
@@ -132,7 +134,7 @@ export const Footer = () => {
                 <li>
                   <div className="flex items-start gap-3 text-muted-foreground text-sm">
                     <MapPin className="w-5 h-5 text-primary mt-0.5" />
-                    <span>Litoral - RS, Brasil</span>
+                    <span>São Leopoldo · Vale do Sinos · Litoral — RS, Brasil</span>
                   </div>
                 </li>
               </ul>

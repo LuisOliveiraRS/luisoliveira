@@ -1,12 +1,7 @@
-import { Sparkles, Zap, TrendingUp, Bot, ArrowRight, Check } from "lucide-react";
+import { Bot, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WHATSAPP_MESSAGES, whatsappUrl } from "@/lib/whatsapp";
 import claudeLogo from "@/assets/claude-code-logo.png";
-
-const stats = [
-  { value: "+87%", label: "Produtividade", icon: TrendingUp },
-  { value: "−63%", label: "Tempo de Processos", icon: Zap },
-  { value: "+45%", label: "Conversão", icon: Sparkles },
-];
 
 const capabilities = [
   "Automação inteligente de processos",
@@ -40,23 +35,6 @@ export const ClaudeCodeSection = () => {
             <strong className="text-primary">Claude Code</strong> para automatizar processos,
             aumentar a produtividade e gerar melhores resultados.
           </p>
-        </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-12">
-          {stats.map(({ value, label, icon: Icon }) => (
-            <div
-              key={label}
-              className="group relative rounded-2xl bg-gradient-to-br from-card to-secondary/40 border border-border/60 p-6 text-center hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/20"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl" />
-              <Icon className="w-6 h-6 text-primary mx-auto mb-3" />
-              <div className="font-display font-bold text-4xl md:text-5xl gradient-text mb-1">
-                {value}
-              </div>
-              <div className="text-sm text-muted-foreground uppercase tracking-wider">{label}</div>
-            </div>
-          ))}
         </div>
 
         {/* Claude Code highlight card */}
@@ -104,7 +82,7 @@ export const ClaudeCodeSection = () => {
 
               <Button variant="hero" size="lg" asChild>
                 <a
-                  href="https://wa.me/5551981772612?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20automa%C3%A7%C3%A3o%20com%20Claude%20Code%20e%20IA."
+                  href={whatsappUrl(WHATSAPP_MESSAGES.automation)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

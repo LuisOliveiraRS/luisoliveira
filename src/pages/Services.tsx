@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
+import { WHATSAPP_MESSAGES, WHATSAPP_URL, whatsappUrl } from "@/lib/whatsapp";
 
 const services = [
   {
@@ -12,7 +13,7 @@ const services = [
     subtitle: "Criação e Customização",
     description: "Sites modernos, responsivos e fáceis de navegar, personalizados de acordo com a identidade da sua marca.",
     longDescription: "Desenvolvemos websites que não apenas impressionam visualmente, mas também convertem visitantes em clientes. Nossa abordagem combina design centrado no usuário com as melhores práticas de SEO e performance, garantindo que seu site seja encontrado e proporcione uma experiência excepcional em qualquer dispositivo.",
-    features: ["Design Responsivo", "SEO Otimizado", "Alta Performance", "UX/UI Profissional", "Hospedagem Incluída", "SSL Gratuito", "Painel de Gestão", "Suporte 30 dias"],
+    features: ["Design Responsivo", "SEO Otimizado", "Alta Performance", "UX/UI Profissional", "Hospedagem Incluída", "SSL Gratuito", "Painel de Gestão", "Suporte pós-entrega"],
     gradient: "from-primary to-cyan-500",
     price: "Sob Consulta",
     timeline: "7-15 dias",
@@ -84,6 +85,15 @@ const services = [
     deliverables: ["Sistema personalizado", "Documentação técnica", "Treinamento de equipe", "Suporte pós-entrega"],
   },
 ];
+
+const serviceMessages: Record<string, string> = {
+  "Web Design": WHATSAPP_MESSAGES.webDesign,
+  "E-commerce": WHATSAPP_MESSAGES.ecommerce,
+  Branding: WHATSAPP_MESSAGES.branding,
+  "Redes Sociais": WHATSAPP_MESSAGES.socialMedia,
+  "Marketing Digital": WHATSAPP_MESSAGES.marketing,
+  "Sistemas Web": WHATSAPP_MESSAGES.webSystems,
+};
 
 const benefits = [
   { icon: Clock, title: "Entrega Rápida", description: "Prazos claros e respeitados em todos os projetos" },
@@ -190,7 +200,7 @@ const Services = () => {
                     </div>
 
                     <Button variant="glow" size="lg" asChild>
-                      <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+                      <a href={whatsappUrl(serviceMessages[service.title])} target="_blank" rel="noopener noreferrer">
                         Solicitar Orçamento
                         <ArrowRight className="w-5 h-5 ml-2" />
                       </a>
@@ -242,7 +252,7 @@ const Services = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button variant="hero" size="lg" asChild>
-                <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   Falar no WhatsApp
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </a>

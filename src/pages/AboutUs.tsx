@@ -4,6 +4,7 @@ import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimatio
 import { Users, Target, Award, Heart, Lightbulb, Rocket, Calendar, MapPin, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCounterAnimation } from "@/hooks/useCounterAnimation";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const timeline = [
   {
@@ -341,7 +342,7 @@ export default function AboutUs() {
                 Entre em contato e descubra como podemos ajudar seu negócio a crescer.
               </p>
               <Button variant="hero" size="xl" asChild>
-                <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   <MapPin className="w-5 h-5" />
                   Fale Conosco
                 </a>

@@ -1,0 +1,16 @@
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteBase /
+
+# Rotas públicas e áreas de acesso da aplicação.
+RewriteRule ^(sobre|servicos|privacidade|termos|playlist|auth|admin|videoconferencia)/?$ /index.html [L]
+RewriteRule ^blog/[^/]+/?$ /index.html [L]
+
+# Arquivos existentes e a página inicial são servidos normalmente.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^$ /index.html [L]
+
+# Qualquer outro endereço retorna um HTTP 404 real.
+RewriteRule ^ - [R=404,L]

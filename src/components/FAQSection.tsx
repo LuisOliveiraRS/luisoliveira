@@ -6,39 +6,28 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const faqs = [
   {
     question: "Quanto tempo leva para criar um site?",
-    answer: "O prazo varia de acordo com a complexidade do projeto. Um site institucional simples leva de 7 a 15 dias. Projetos mais complexos como e-commerce ou sistemas web podem levar de 30 a 60 dias. Sempre definimos prazos realistas no início do projeto.",
+    answer: "O prazo depende do escopo, dos recursos necessários e da aprovação de cada etapa. Depois de entender sua necessidade, apresento uma proposta com o prazo definido antes do início do projeto.",
   },
   {
-    question: "Vocês oferecem suporte após a entrega do site?",
-    answer: "Sim! Oferecemos suporte técnico 24/7 para todos os nossos clientes. Incluímos 30 dias de suporte gratuito após a entrega, e depois oferecemos planos de manutenção mensal que incluem atualizações, backups e suporte contínuo.",
+    question: "Quais são as formas de pagamento?",
+    answer: "As formas e condições de pagamento são apresentadas na proposta, de acordo com o serviço contratado. Fale comigo pelo WhatsApp para receber as opções disponíveis para o seu projeto.",
   },
   {
-    question: "O site será responsivo e funcionará em celulares?",
-    answer: "Absolutamente! Todos os nossos sites são desenvolvidos com design responsivo, garantindo uma experiência perfeita em qualquer dispositivo - desktop, tablet ou smartphone. Isso é fundamental para SEO e experiência do usuário.",
+    question: "Há atendimento presencial em São Leopoldo e região?",
+    answer: "Para consultar a possibilidade de atendimento presencial em São Leopoldo, Vale do Sinos ou Litoral, fale comigo pelo WhatsApp. O atendimento online também está disponível.",
   },
   {
-    question: "Vocês ajudam com hospedagem e domínio?",
-    answer: "Sim, cuidamos de toda a infraestrutura. Auxiliamos na escolha e registro do domínio, configuramos a hospedagem em servidores de alta performance, certificado SSL, e-mails profissionais e tudo mais que você precisar.",
+    question: "Você oferece suporte após a entrega?",
+    answer: "Sim. As condições de suporte após a entrega são definidas na proposta de cada projeto. O atendimento é realizado em horário comercial pelo WhatsApp.",
   },
   {
-    question: "Como funciona o processo de criação?",
-    answer: "Nosso processo é dividido em etapas: 1) Briefing e entendimento das necessidades; 2) Proposta e orçamento; 3) Criação do layout; 4) Aprovação e ajustes; 5) Desenvolvimento; 6) Testes e revisões; 7) Entrega e treinamento. Você participa de cada etapa!",
-  },
-  {
-    question: "Qual a forma de pagamento?",
-    answer: "Trabalhamos com condições flexíveis: 50% na aprovação do projeto e 50% na entrega, ou parcelamento em até 12x no cartão. Para projetos maiores, podemos negociar condições especiais. Emitimos nota fiscal para todos os serviços.",
-  },
-  {
-    question: "Vocês fazem otimização para Google (SEO)?",
-    answer: "Sim! Todos os nossos sites são desenvolvidos seguindo as melhores práticas de SEO. Isso inclui estrutura semântica, meta tags, velocidade de carregamento, sitemap, e muito mais. Também oferecemos serviços adicionais de SEO avançado.",
-  },
-  {
-    question: "Posso atualizar o site sozinho depois?",
-    answer: "Claro! Desenvolvemos sites com painéis administrativos intuitivos que permitem você atualizar textos, imagens, produtos e conteúdos sem conhecimento técnico. Também oferecemos treinamento completo na entrega do projeto.",
+    question: "Como peço um orçamento?",
+    answer: "Clique em um dos botões de WhatsApp do site e envie a mensagem já preparada. Conte qual serviço você procura e qual é o objetivo do projeto para receber uma proposta.",
   },
 ];
 
@@ -87,7 +76,7 @@ export const FAQSection = () => {
                 <AccordionTrigger className="text-left font-display font-semibold text-foreground hover:text-primary py-5 [&[data-state=open]>svg]:text-primary">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
+                <AccordionContent forceMount className="text-muted-foreground pb-5 leading-relaxed">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -101,7 +90,7 @@ export const FAQSection = () => {
             Ainda tem dúvidas? Estamos aqui para ajudar!
           </p>
           <a
-            href="https://wa.me/5551981772612"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"

@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
 import { Lightbox } from "@/components/Lightbox";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface Project {
   id: string;
@@ -245,7 +246,7 @@ export const PortfolioSection = () => {
           </p>
           <Button variant="hero" size="lg" asChild>
             <a
-              href="https://wa.me/5551981772612"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

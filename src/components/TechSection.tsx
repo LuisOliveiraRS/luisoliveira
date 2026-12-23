@@ -1,12 +1,13 @@
 import { Bot, Brain, Cpu, Zap, Shield, Rocket, Sparkles, MessageSquare, Image, FileText, Mic, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, animationVariants } from "@/hooks/useScrollAnimation";
+import { WHATSAPP_MESSAGES, whatsappUrl } from "@/lib/whatsapp";
 
 const techFeatures = [
   {
     icon: Bot,
     title: "Chatbots Inteligentes",
-    description: "Atendimento automatizado 24/7 com IA que entende e responde seus clientes em tempo real.",
+    description: "Atendimento automatizado com IA que entende e responde seus clientes em tempo real.",
   },
   {
     icon: Brain,
@@ -130,7 +131,7 @@ export const TechSection = () => {
             </div>
 
             <Button variant="glow" size="lg" asChild>
-              <a href="https://wa.me/5551981772612" target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl(WHATSAPP_MESSAGES.automation)} target="_blank" rel="noopener noreferrer">
                 Fale sobre seu projeto
               </a>
             </Button>
